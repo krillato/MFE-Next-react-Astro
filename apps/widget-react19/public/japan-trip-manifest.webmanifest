@@ -1,0 +1,11 @@
+{
+  "name": "Kyoto × Osaka 2027",
+  "short_name": "Japan 2027",
+  "description": "Kyoto × Osaka trip plan, 27 Feb – 6 Mar 2027",
+  "start_url": "./japan-trip-2027.html",
+  "scope": "./japan-trip-2027.html",
+  "display": "standalone",
+  "background_color": "#F1EEE6",
+  "theme_color": "#F1EEE6",
+  "icons": [{ "src": "japan-trip-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
