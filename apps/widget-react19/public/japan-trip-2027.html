@@ -442,6 +442,22 @@ details.info li a{display:inline-block;color:var(--kyoto);min-height:28px;}
 .route button{grid-row:1;padding:22px 0 6px;z-index:1;}
 .route .track{top:43px;}
 @media (min-width:700px){.route .track{top:46px;}}
+
+.mapbody{padding:0 12px 14px;animation:rise .25s var(--ease);}
+.mapsvg{display:block;width:100%;max-width:420px;margin:0 auto;background:var(--paper-2);border-radius:12px;}
+.mapsvg .leg{stroke:var(--ink-soft);stroke-width:1.2;stroke-dasharray:4 5;fill:none;opacity:.6;}
+.mapsvg .stn{fill:var(--osaka);}
+.mapsvg .inn{fill:var(--paper);stroke:var(--kyoto);stroke-width:2.5;}
+.mapsvg text{font-size:12px;fill:var(--ink);font-family:inherit;}
+.mapsvg .num{font-weight:600;}
+.mapsvg .scale{stroke:var(--ink);stroke-width:1.5;fill:none;}
+.mapbody table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.82rem;font-variant-numeric:tabular-nums;}
+.mapbody th{font-weight:500;color:var(--ink-soft);text-align:right;padding:6px 4px;font-size:.75rem;}
+.mapbody td{border-top:1px solid var(--line);padding:8px 4px;text-align:right;vertical-align:top;white-space:nowrap;}
+.mapbody th:first-child,.mapbody td:first-child{text-align:left;white-space:normal;}
+.mapbody td a{color:var(--kyoto);}
+.mapbody p{font-size:.82rem;color:var(--ink-soft);margin:10px 0 0;}
+.mapbody .attr{font-size:.72rem;}
 </style>
 </head>
 <body>
@@ -1227,6 +1243,20 @@ var SH={
  ],
  links:[['https://shinhotaka-ropeway.jp/en/price/',['ค่ากระเช้า (ทางการ)','Ropeway fares (official)','ロープウェイ料金(公式)']],['https://www.nouhibus.co.jp/route_bus/shinhotaka-line-en/',['ตารางบัส Nohi','Nohi bus timetable','濃飛バス時刻表']],['https://locally.matcha-jp.com/en/27889',['รถไฟ Hida ตรง','Direct Hida train','特急ひだ直通']]]
 };
+SH.map={
+ title:['แผนที่และระยะทางถึงกระเช้า','Map and distances to the ropeway','地図とロープウェイまでの距離'],
+ st:['กระเช้า','Ropeway','ロープウェイ'],
+ head:[['จาก','From','出発地'],['ระยะตามถนน','By road','道のり'],['เดิน','Walk','徒歩'],['รถ','Car','車']],
+ busName:['ป้ายบัสสุดสาย','Terminal bus stop','終点バス停'],
+ min:['นาที','min','分'], m:['ม.','m','m'], km:['กม.','km','km'],
+ note:['เส้นประคือแนวตรง ไม่ใช่ถนน ที่พักทุกแห่งไกลเกินเดินช่วงหิมะ ให้นั่งบัสหรือถามรถรับส่ง','Dashed lines are straight lines, not roads. All four stays are too far to walk in snow: take the bus or ask about pickup.','点線は直線距離です。どの宿も雪道を歩くには遠いので、バスか送迎を利用してください。'],
+ src:['คำนวณจากข้อมูล © OpenStreetMap เป็นค่าประมาณ','Estimated from © OpenStreetMap data','© OpenStreetMap データからの概算'],
+ /* name, lat, lon, x, y, road metres, walk min, car min */
+ inns:[['槍見館 Yarimikan',36.2666931,137.5644226,164,202,3200,43,5],
+       ['中尾平 Nakaodaira',36.2588231,137.5733757,229,272,4300,58,7],
+       ['蒲田川荘 Kamatagawa-so',36.2539762,137.5460564,30,316,4800,64,6],
+       ['雪紫 Yukimurasaki',36.2538661,137.5464855,58,318,4800,64,6]]
+};
 (function(){
   var $=function(s,r){return (r||document).querySelector(s);};
   var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
@@ -1296,11 +1326,27 @@ var SH={
       x.innerHTML='<summary><span class="time">'+r[0]+'</span><span class="ic">'+icon(r[1])+'</span><span class="st"></span>'+icon('chev','chev i')+'</summary><div class="more"><div class="desc"></div></div>';
       box.appendChild(x);
     });
+    box.appendChild(el('details','info map','<summary><span></span>'+icon('chev','chev i')+'</summary><div class="mapbody"></div>'));
     SH.info.forEach(function(c){
       box.appendChild(el('details','info','<summary><span></span>'+icon('chev','chev i')+'</summary><'+(c===SH.info[0]?'ol':'ul')+'>'+c[1].map(function(){return '<li></li>';}).join('')+'</'+(c===SH.info[0]?'ol':'ul')+'>'));
     });
     box.appendChild(el('p','srcs','<span></span> '+SH.links.map(function(k){return '<a href="'+k[0]+'" target="_blank" rel="noopener"></a>';}).join('')));
     return box;
+  }
+  function paintMap(card,k){
+    var M=SH.map, S=[242,30];
+    $('summary span',card).textContent=M.title[k];
+    var svg='<svg class="mapsvg" viewBox="0 0 320 344" role="img" aria-label="'+M.title[k]+'">';
+    M.inns.forEach(function(n){svg+='<path class="leg" d="M'+n[3]+' '+n[4]+'L'+S[0]+' '+S[1]+'"/>';});
+    svg+='<circle class="stn" cx="'+S[0]+'" cy="'+S[1]+'" r="11"/><text class="lab" x="'+(S[0]-18)+'" y="'+(S[1]+4)+'" text-anchor="end">'+M.st[k]+'</text>';
+    M.inns.forEach(function(n,i){svg+='<circle class="inn" cx="'+n[3]+'" cy="'+n[4]+'" r="11"/><text class="num" x="'+n[3]+'" y="'+(n[4]+4)+'" text-anchor="middle">'+(i+1)+'</text>';});
+    svg+='<path class="scale" d="M222 330h81M222 325v10M303 325v10"/><text class="lab" x="262" y="320" text-anchor="middle">1 '+M.km[k]+'</text><text class="lab" x="20" y="24">↑ N</text></svg>';
+    var rows='<tr><td>'+M.busName[k]+'</td><td>~50 '+M.m[k]+'</td><td>1 '+M.min[k]+'</td><td>-</td></tr>';
+    M.inns.forEach(function(n,i){
+      var url='https://www.google.com/maps/dir/?api=1&origin='+n[1]+','+n[2]+'&destination=36.2857919,137.5752622';
+      rows+='<tr><td><b>'+(i+1)+'</b> <a href="'+url+'" target="_blank" rel="noopener">'+n[0]+'</a></td><td>'+(n[5]/1000).toFixed(1)+' '+M.km[k]+'</td><td>'+n[6]+' '+M.min[k]+'</td><td>'+n[7]+' '+M.min[k]+'</td></tr>';
+    });
+    $('.mapbody',card).innerHTML=svg+'<table><thead><tr>'+M.head.map(function(h){return '<th>'+h[k]+'</th>';}).join('')+'</tr></thead><tbody>'+rows+'</tbody></table><p>'+M.note[k]+'</p><p class="attr">'+M.src[k]+'</p>';
   }
   function paintShin(){
     var k=IDX[lang()]-1, l=L[lang()];
@@ -1308,7 +1354,8 @@ var SH={
       $('.pt strong',box).textContent=SH.head[k]; $('.pt span',box).textContent=SH.lead[k];
       $('.pday',box).textContent=SH[d?'d2':'d1'][k];
       $$('details.stop',box).forEach(function(x,n){var r=SH.rows[d][n]; $('.st',x).textContent=r[2][k]; $('.desc',x).textContent=r[3][k];});
-      $$('details.info',box).forEach(function(x,n){var c=SH.info[n]; $('summary span',x).textContent=c[0][k]; $$('li',x).forEach(function(li,m){var it=c[1][m]; li.textContent=it[k]; if(it[3]) li.insertAdjacentHTML('beforeend',' <a href="'+it[3]+'" target="_blank" rel="noopener">'+['เปิดเว็บ','Open site','サイトを開く'][k]+'</a>');});});
+      paintMap($('details.map',box),k);
+      $$('details.info:not(.map)',box).forEach(function(x,n){var c=SH.info[n]; $('summary span',x).textContent=c[0][k]; $$('li',x).forEach(function(li,m){var it=c[1][m]; li.textContent=it[k]; if(it[3]) li.insertAdjacentHTML('beforeend',' <a href="'+it[3]+'" target="_blank" rel="noopener">'+['เปิดเว็บ','Open site','サイトを開く'][k]+'</a>');});});
       $('.srcs span',box).textContent=l.src;
       $$('.srcs a',box).forEach(function(a,n){a.textContent=SH.links[n][1][k];});
     });
