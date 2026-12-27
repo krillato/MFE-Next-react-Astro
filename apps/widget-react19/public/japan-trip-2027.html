@@ -430,6 +430,18 @@ details.info li{margin-top:6px;}
 .srcs{font-size:.8rem;color:var(--ink-soft);margin:16px 0 0;}
 .srcs a{display:inline-block;min-height:32px;line-height:32px;margin-right:16px;color:var(--kyoto);}
 .seg button{padding:0 4px;}
+details.info ol{margin:0;padding:0 16px 16px 34px;font-size:.9rem;color:var(--ink-soft);animation:rise .25s var(--ease);}
+details.info li a{display:inline-block;color:var(--kyoto);min-height:28px;}
+
+/* city bands behind the day stations */
+.route .band{grid-row:1;border-radius:14px;margin:0 1px;background:var(--kyoto-soft);display:flex;justify-content:center;align-items:flex-start;padding-top:6px;font-size:.75rem;font-weight:600;color:var(--kyoto);transition:background-color .2s var(--ease);}
+.route .band[hidden]{display:none;}
+.route .band.o{background:var(--osaka-soft);color:var(--osaka);}
+.route .band.s{background:var(--good-soft);color:var(--good);z-index:0;box-shadow:inset 0 0 0 1.5px var(--good);}
+.route .band.s span::after{content:"Shin-Hotaka";}
+.route button{grid-row:1;padding:22px 0 6px;z-index:1;}
+.route .track{top:43px;}
+@media (min-width:700px){.route .track{top:46px;}}
 </style>
 </head>
 <body>
@@ -1177,21 +1189,38 @@ var SH={
  d1:['พุธ 3 มี.ค. · ขาไป','Wed 3 Mar · going','3/3(水)・行き'],
  d2:['พฤหัส 4 มี.ค. · ขากลับ','Thu 4 Mar · coming back','3/4(木)・帰り'],
  rows:[[
-  ['07:40','h',['ออกจาก APA ไปสถานี Osaka','Leave APA for Osaka Station','APAから大阪駅へ'],['ฝากกระเป๋าใบใหญ่ไว้ที่โรงแรม เอาไปแค่เป้ค้าง 1 คืน','Leave big bags at the hotel and take a one-night backpack.','大きい荷物はホテルに置き、1泊分のリュックで。']],
-  ['08:02','t',['รถไฟ Hida ตรง','Direct Limited Express Hida','特急ひだ(直通)'],['ไม่ต้องเปลี่ยนขบวน มีเที่ยวตรงวันละรอบ จองที่นั่งล่วงหน้า','No transfer. Only one direct train a day, so reserve a seat.','乗り換えなし。直通は1日1本なので指定席を予約。']],
-  ['12:14','f',['ถึงทาคายามะ กินข้าว','Takayama and lunch','高山で昼食'],['ร้านแถวสถานี ลองเนื้อฮิดะ','Eat near the station and try Hida beef.','駅周辺で飛騨牛を。']],
-  ['13:40','b',['บัส Nohi ไปชินโฮตากะ','Nohi bus to Shin-Hotaka','濃飛バスで新穂高へ'],['ราว 1.5 ชม. หิมะหนักบัสอาจช้า','About 1.5 hours. Heavy snow can delay it.','約1時間半。大雪だと遅れることがあります。']],
-  ['15:15','h',['เช็กอินเรียวกัง','Check in at the ryokan','旅館にチェックイン'],['เลือกที่พักบนเส้นบัส แถว Shin-Hotaka หรือ Shin-Hirayu มีมื้อเย็นและมื้อเช้า','Pick a stay on the bus line (Shin-Hotaka or Shin-Hirayu) with dinner and breakfast.','バス路線沿い(新穂高・新平湯)で2食付きの宿を。']],
-  ['17:00','r',['แช่ออนเซ็น และมื้อเย็น','Onsen and dinner','温泉と夕食'],['บ่อกลางแจ้งท่ามกลางหิมะ พักยาวได้เลย','Open-air baths in the snow. Nothing else planned.','雪見露天風呂。あとはゆっくり。']]
+  ['07:15','h',['ออกจาก APA ไปสถานี Osaka','Leave APA for Osaka Station','APAから大阪駅へ'],['ฝากกระเป๋าใบใหญ่ไว้ที่โรงแรม นั่ง Midosuji Line จาก Namba ไป Umeda ราว 10 นาที ควรถึงชานชาลา JR ก่อน 07:45','Leave big bags at the hotel. Midosuji Line Namba → Umeda, about 10 min. Be on the JR platform by 07:45.','大きい荷物はホテルへ。御堂筋線で難波→梅田(約10分)。7:45までにJRのホームへ。']],
+  ['~08:00','t',['รถไฟ Hida ตรง','Direct Limited Express Hida','特急ひだ(直通)'],['ออกจาก Osaka 07:58 หรือ 08:02 แล้วแต่วัน (Shin-Osaka 08:04/08:07) นั่งยาวไม่ต้องเปลี่ยน ~¥8,500–9,500/คน ไม่มีตู้อาหาร ซื้อข้าวกล่องขึ้นไป','Leaves Osaka 07:58 or 08:02 depending on the date (Shin-Osaka 08:04/08:07). No transfer, about ¥8,500–9,500 each. Buy a bento before boarding.','大阪発7:58か8:02(日により異なる。新大阪8:04/8:07)。乗り換えなし、1人約¥8,500〜9,500。駅弁を買って乗車。']],
+  ['12:14','f',['ถึงทาคายามะ ซื้อตั๋ว กินข้าว','Takayama: buy ticket, lunch','高山で券を買って昼食'],['เดินไป Takayama Nohi Bus Center ติดสถานี ซื้อตั๋ว 2 วัน ¥7,700 ก่อน แล้วค่อยกินข้าว','Walk to Takayama Nohi Bus Center next to the station. Buy the 2-day ticket (¥7,700) first, then eat.','駅隣の高山濃飛バスセンターで2日券(¥7,700)を先に買ってから昼食。']],
+  ['13:40','b',['บัส Nohi ไปชินโฮตากะ','Nohi bus to Shin-Hotaka','濃飛バスで新穂高へ'],['ป้าย 新穂高ロープウェイ (ชานชาลา 5 ตามรีวิว เช็กป้ายอีกที) ไม่ต้องจอง ใช้เวลาราว 1.5 ชม.','Bus for 新穂高ロープウェイ (stop 5 according to a review, check the sign). No reservation, about 1.5 hours.','新穂高ロープウェイ行き(口コミでは5番のりば、要確認)。予約不要、約1時間半。']],
+  ['~15:15','h',['ลงรถ เช็กอินเรียวกัง','Get off, check in','下車してチェックイン'],['ลงป้ายที่เรียวกังบอก ถามที่พักล่วงหน้าว่าป้ายไหน มีรถมารับไหม','Get off at the stop your ryokan names. Ask them beforehand, and whether they offer pickup.','宿指定のバス停で下車。停留所と送迎の有無を事前に確認。']],
+  ['17:00','r',['แช่ออนเซ็น และมื้อเย็น','Onsen and dinner','温泉と夕食'],['เวลามื้อเย็นกำหนดโดยที่พัก','The ryokan sets the dinner time.','夕食時間は宿の指定。']]
  ],[
-  ['09:00','c',['กระเช้าชินโฮตากะ','Shin-Hotaka Ropeway','新穂高ロープウェイ'],['ขึ้นถึง 2,156 ม. ไป-กลับ ¥3,800 ลมแรงอาจหยุดวิ่ง เช็กประกาศตอนเช้า','Up to 2,156 m, ¥3,800 round trip. Strong wind can stop it, so check that morning.','標高2,156m、往復¥3,800。強風で運休あり、当日朝に確認。']],
-  ['11:55','b',['บัสกลับทาคายามะ','Bus back to Takayama','バスで高山へ'],['ถึงราว 13:31','Arrives about 13:31.','13:31頃着。']],
-  ['13:40','w',['เดินเมืองเก่าทาคายามะ','Takayama old town','高山の古い町並'],['ราว 1 ชั่วโมงครึ่ง ฝากเป้ที่ล็อกเกอร์สถานี','About 1.5 hours. Use a station locker for backpacks.','約1時間半。荷物は駅のロッカーへ。']],
-  ['~15:30','t',['รถไฟ Hida ตรงกลับโอซาก้า','Direct Hida back to Osaka','特急ひだで大阪へ'],['เวลาประมาณ ต้องเช็กตอนจอง','Approximate time; confirm when booking.','時刻は目安。予約時に確認。']],
+  ['~08:20','b',['ออกจากเรียวกังไปกระเช้า','Ryokan to the ropeway','宿からロープウェイへ'],['เช็กเอาต์ ขึ้นบัสจากป้ายเดิมไปสุดสาย เวลาขึ้นกับป้ายของที่พัก กระเป๋าเกิน 6 กก. ต้องซื้อตั๋วสัมภาระ','Check out and take the bus to the last stop; the time depends on your stop. Bags over 6 kg need a baggage ticket.','チェックアウトして終点へ。時刻は停留所次第。6kg超の荷物は手荷物券が必要。']],
+  ['09:00','c',['กระเช้าชินโฮตากะ','Shin-Hotaka Ropeway','新穂高ロープウェイ'],['แลกคูปองเป็นตั๋วที่เคาน์เตอร์ก่อน ต่อ 2 ช่วง ขึ้นถึง 2,156 ม. ลมแรงอาจหยุดวิ่ง','Exchange the coupon at the counter first. Two sections up to 2,156 m. Strong wind can stop it.','窓口で引換券を交換。2区間で標高2,156m。強風で運休あり。']],
+  ['11:55','b',['บัสกลับทาคายามะ','Bus back to Takayama','バスで高山へ'],['ขึ้นหน้าสถานีกระเช้า ถึงราว 13:31 ถ้าพลาด ยังมีเที่ยว 12:55 (ถึง 14:31)','Board outside the ropeway station, arriving about 13:31. Backup: 12:55, arriving 14:31.','駅前から乗車、13:31頃着。逃したら12:55発(14:31着)。']],
+  ['13:40','w',['เดินเมืองเก่าทาคายามะ','Takayama old town','高山の古い町並'],['ราว 1 ชม. ครึ่ง ฝากเป้ที่ล็อกเกอร์สถานี กลับมาถึงสถานีก่อน 15:10','About 1.5 hours. Use a station locker and be back by 15:10.','約1時間半。荷物はロッカーへ。15:10までに駅へ。']],
+  ['~15:30','t',['รถไฟ Hida ตรงกลับโอซาก้า','Direct Hida back to Osaka','特急ひだで大阪へ'],['เวลาประมาณ ต้องเช็กตอนจอง มีเที่ยวตรงวันละรอบ','Approximate; confirm when booking. One direct train a day.','時刻は目安。直通は1日1本。予約時に確認。']],
   ['~19:50','h',['ถึงโอซาก้า กลับ APA','Arrive Osaka, back to APA','大阪着・APAへ'],['มื้อเย็นแถว Namba ตามแรง','Dinner around Namba if you feel like it.','夕食は難波周辺で気軽に。']]
  ]],
  info:[
-  [['จองอะไร เมื่อไหร่','What to book, and when','予約するもの'],[['เรียวกัง: จองได้เลยตอนนี้','Ryokan: book now.','旅館:今すぐ予約。'],['รถไฟขาไป: เปิดจอง 3 ก.พ. 10:00 น. (เวลาญี่ปุ่น)','Train out: opens 3 Feb, 10:00 Japan time.','行きの特急:2/3 10:00(日本時間)発売。'],['รถไฟขากลับ: เปิดจอง 4 ก.พ. 10:00 น.','Train back: opens 4 Feb, 10:00.','帰りの特急:2/4 10:00発売。'],['ตั๋วรวมบัส 2 วัน + กระเช้า ¥7,700 ซื้อที่สถานีบัสทาคายามะ','2-day bus + ropeway ticket ¥7,700, sold at Takayama Bus Center.','バス2日+ロープウェイ券¥7,700は高山濃飛バスセンターで。']]],
+  [['วิธีซื้อ ทีละขั้น','How to buy, step by step','買い方(順番)'],[
+   ['ตอนนี้: จองเรียวกังคืน 3 มี.ค. 4 คน ค้นชื่อที่พักใน Jalan, Rakuten Travel หรือ Booking แจ้งว่ามาด้วยบัส ถึงราว 15:15','Now: book a ryokan for 3 Mar, 4 people, on Jalan, Rakuten Travel or Booking. Say you arrive by bus around 15:15.','今:3/3の宿を4名で予約(じゃらん・楽天・Booking)。バスで15:15頃着と伝える。'],
+   ['3 ก.พ. 08:00 น. (เวลาไทย): จองรถไฟ Hida ขาไป 3 มี.ค. Osaka → Takayama 4 ที่นั่ง ที่ JR-West Online','3 Feb, 08:00 Thai time: reserve 4 seats on the Hida, Osaka → Takayama, for 3 Mar on JR-West Online.','2/3 タイ時間8:00:JR西日本のネット予約で3/3の大阪→高山を4席。','https://www.westjr.co.jp/global/en/ticket/overview/'],
+   ['4 ก.พ. 08:00 น.: จองขากลับ 4 มี.ค. Takayama → Osaka 4 ที่นั่ง','4 Feb, 08:00: reserve the return, Takayama → Osaka, 4 Mar.','2/4 8:00:3/4の高山→大阪を4席。','https://www.westjr.co.jp/global/en/ticket/overview/'],
+   ['ถึงญี่ปุ่นแล้ว: รับตั๋วรถไฟที่เครื่อง/เคาน์เตอร์ JR สถานี KIX, Kyoto หรือ Osaka ใช้บัตรเครดิตใบที่จอง และพาสปอร์ต','In Japan: collect the train tickets at a JR machine or counter (KIX, Kyoto or Osaka) with the card used to book and your passport.','日本到着後:予約に使ったカードと旅券で、関空・京都・大阪のJR券売機/窓口で受け取り。'],
+   ['3 มี.ค. ที่ Takayama: ซื้อตั๋วบัส+กระเช้า 2-day ¥7,700 × 4 = ¥30,800 ที่ Nohi Bus Center (หรือออนไลน์)','3 Mar in Takayama: buy the 2-day bus + ropeway ticket, ¥7,700 × 4 = ¥30,800, at Nohi Bus Center (or online).','3/3 高山:バス+ロープウェイ2日券 ¥7,700×4=¥30,800を濃飛バスセンター(またはネット)で。','https://nouhibus-ticket.triplabo.com/en/product/prod_agpivjw7tb4wvkwbecm4ot5aey'],
+   ['4 มี.ค. ที่สถานีกระเช้า: แลกคูปองเป็นตั๋วกระเช้าที่เคาน์เตอร์','4 Mar at the ropeway: exchange the coupon for a ropeway ticket.','3/4 ロープウェイ駅:引換券を乗車券に交換。']]],
+  [['ถ้าพลาดรถ หรือกระเช้าปิด','If you miss a bus or it closes','乗り遅れ・運休の場合'],[
+   ['ขาไป พลาด 13:40: เที่ยวถัดไป 14:40 และ 15:40','Missed 13:40 going: next buses 14:40 and 15:40.','行きの13:40を逃したら14:40、15:40。'],
+   ['ขากลับ: 11:55 (ถึง 13:31) หรือ 12:55 (ถึง 14:31) เที่ยว 13:46 ถึง 15:31 ไม่ทันรถไฟ','Back: 11:55 (arr 13:31) or 12:55 (arr 14:31). The 13:46 arrives 15:31, too late for the train.','帰り:11:55(13:31着)か12:55(14:31着)。13:46発は15:31着で特急に間に合わない。'],
+   ['กระเช้าหยุดเพราะลม: นั่งบัสกลับเร็วขึ้น เดินเมืองเก่าแทน','Ropeway stopped by wind: take an earlier bus and enjoy the old town.','強風運休なら早めのバスで町並み散策へ。'],
+   ['เช็กประกาศกระเช้าและรถไฟตอนเช้าทุกครั้ง','Check ropeway and train notices each morning.','毎朝、運行情報を確認。']]],
+  [['ที่พักแนะนำ (ราคาเริ่มต่อคน)','Suggested stays (from, per person)','おすすめの宿(1人最安)'],[
+   ['槍見館 Yarimikan · ¥18,700 · ออนเซ็นริมแม่น้ำ บ้านเก่า','槍見館 Yarimikan · ¥18,700 · riverside baths, old house','槍見館 ¥18,700 川沿いの露天、古民家','https://yarimikan.com/'],
+   ['蒲田川荘 Kamatagawa-so · ¥9,900 · ประหยัด ป้ายบัส 1 นาที','蒲田川荘 Kamatagawa-so · ¥9,900 · budget, 1 min from bus','蒲田川荘 ¥9,900 お手頃、バス停1分'],
+   ['中尾平 Nakaodaira · ¥23,800 · เล็ก เงียบ 6 ห้อง','中尾平 Nakaodaira · ¥23,800 · small and quiet, 6 rooms','中尾平 ¥23,800 6室の静かな宿'],
+   ['雪紫 Yukimurasaki · ¥27,500 · หน้าป้าย มีอ่างกลางแจ้งในห้อง','雪紫 Yukimurasaki · ¥27,500 · at the stop, in-room open-air bath','雪紫 ¥27,500 バス停前、客室露天','https://shinhotaka.com/stay/1124/']]],
   [['ค่าใช้จ่ายต่อคน (ประมาณ)','Cost per person (estimate)','1人あたりの目安'],[['รถไฟไป-กลับ ~¥17,000–19,000','Train round trip ~¥17,000–19,000','特急往復 約¥17,000〜19,000'],['บัส + กระเช้า ¥7,700','Bus + ropeway ¥7,700','バス+ロープウェイ ¥7,700'],['เรียวกังรวม 2 มื้อ ~¥18,000–30,000','Ryokan with 2 meals ~¥18,000–30,000','旅館2食付き 約¥18,000〜30,000']]],
   [['ต้องรู้ก่อนไป','Before you go','注意点'],[['หนาวราว −3 ถึง −7°C ใส่รองเท้ากันลื่น เสื้อกันลม หมวก ถุงมือ','About −3 to −7°C: non-slip shoes, windproof jacket, hat, gloves.','−3〜−7℃。滑りにくい靴、防風上着、帽子、手袋。'],['ค่าห้อง APA คืน 3 มี.ค. จะเสียเปล่าถ้ายกเลิกไม่ได้','The APA night of 3 Mar is wasted if non-refundable.','返金不可ならAPAの3/3泊分は無駄になります。'],['ใช้แทน USJ/โคยะซัง และ Katsuoji/ปราสาท ใครไม่ไปใช้แผนเดิมได้','Replaces USJ/Koyasan and Katsuoji/castle. Anyone staying behind can follow the original plan.','USJ・高野山と勝尾寺・大阪城の代わりです。残る人は元の予定で。'],['เวลารถเป็นตารางปัจจุบัน ยังไม่ยืนยันสำหรับ มี.ค. 2027','Times are from current timetables, not yet confirmed for March 2027.','時刻は現行ダイヤ。2027年3月分は未確定。']]],
   [['ถ้าอยากเช่ารถ','If you want to rent a car','レンタカーの場合'],[['ไม่แนะนำ ถนนหิมะและน้ำแข็ง','Not recommended: snow and ice on the roads.','雪と凍結があるためおすすめしません。'],['ถ้าเช่า ให้เช่าแถวสถานีทาคายามะ ขอ 4WD ยางหิมะ','If you do, rent near Takayama Station: 4WD with snow tyres.','借りるなら高山駅周辺で、4WD・スタッドレス。'],['ต้องใช้ใบขับขี่สากลแบบ 1 ปี (เจนีวา 1949) แบบ 3 ปีใช้ไม่ได้','Thai drivers need the 1-year 1949 Geneva permit; the 3-year one is not valid.','タイの免許は1949年ジュネーブ条約の国際免許(1年)が必要。']]]
@@ -1268,7 +1297,7 @@ var SH={
       box.appendChild(x);
     });
     SH.info.forEach(function(c){
-      box.appendChild(el('details','info','<summary><span></span>'+icon('chev','chev i')+'</summary><ul>'+c[1].map(function(){return '<li></li>';}).join('')+'</ul>'));
+      box.appendChild(el('details','info','<summary><span></span>'+icon('chev','chev i')+'</summary><'+(c===SH.info[0]?'ol':'ul')+'>'+c[1].map(function(){return '<li></li>';}).join('')+'</'+(c===SH.info[0]?'ol':'ul')+'>'));
     });
     box.appendChild(el('p','srcs','<span></span> '+SH.links.map(function(k){return '<a href="'+k[0]+'" target="_blank" rel="noopener"></a>';}).join('')));
     return box;
@@ -1279,19 +1308,21 @@ var SH={
       $('.pt strong',box).textContent=SH.head[k]; $('.pt span',box).textContent=SH.lead[k];
       $('.pday',box).textContent=SH[d?'d2':'d1'][k];
       $$('details.stop',box).forEach(function(x,n){var r=SH.rows[d][n]; $('.st',x).textContent=r[2][k]; $('.desc',x).textContent=r[3][k];});
-      $$('details.info',box).forEach(function(x,n){var c=SH.info[n]; $('summary span',x).textContent=c[0][k]; $$('li',x).forEach(function(li,m){li.textContent=c[1][m][k];});});
+      $$('details.info',box).forEach(function(x,n){var c=SH.info[n]; $('summary span',x).textContent=c[0][k]; $$('li',x).forEach(function(li,m){var it=c[1][m]; li.textContent=it[k]; if(it[3]) li.insertAdjacentHTML('beforeend',' <a href="'+it[3]+'" target="_blank" rel="noopener">'+['เปิดเว็บ','Open site','サイトを開く'][k]+'</a>');});});
       $('.srcs span',box).textContent=l.src;
       $$('.srcs a',box).forEach(function(a,n){a.textContent=SH.links[n][1][k];});
     });
     $('button',seg6).textContent=l.orig;
   }
   days[4].parentNode.insertBefore(seg,days[4]);
-  var route=el('div','route'); route.appendChild(el('span','track'));
+  var route=el('div','route');
+  var bands=[['k','1/4'],['o','4/9'],['s','5/7']].map(function(b){var e=el('div','band '+b[0],'<span></span>'); e.style.gridColumn=b[1]; route.appendChild(e); return e;});
+  route.appendChild(el('span','track'));
   var dates=[[27,0],[28,0],[1,1],[2,1],[3,1],[4,1],[5,1],[6,1]];
   var cur=0;
   var rb=keys.map(function(k,i){
     var b=el('button','', '<span class="dot">'+k+'</span><span class="dd"></span>'); b.type='button';
-    b.style.setProperty('--c', i<3?'var(--kyoto)':'var(--osaka)');
+    b.style.setProperty('--c', i<3?'var(--kyoto)':'var(--osaka)'); b.style.gridColumn=i+1;
     b.addEventListener('click',function(){show(i,true);});
     route.appendChild(b); return b;
   });
@@ -1305,6 +1336,8 @@ var SH={
     $$('button',seg6).forEach(function(b,n){b.setAttribute('aria-pressed',n===(five===2?1:0));});
     rb.forEach(function(b,n){b.setAttribute('aria-pressed',n===i);});
     seg.hidden=i!==4;
+    bands[2].hidden=five!==2;
+    rb.forEach(function(b,n){b.style.setProperty('--c', five===2&&(n===4||n===5)?'var(--good)':n<3?'var(--kyoto)':'var(--osaka)');});
     $$('button',seg).forEach(function(b,n){b.setAttribute('aria-pressed',n===five);});
     if(scroll){var y=route.getBoundingClientRect().top+scrollY-8; if(scrollY>y) scrollTo({top:y,behavior:'smooth'});}
   }
@@ -1399,6 +1432,7 @@ var SH={
       s.title.textContent=name;
       if(s.team) s.title.insertAdjacentHTML('afterbegin','<span class="team">'+l[s.team]+'</span>');
     });
+    ['c4','c5'].forEach(function(k,n){var a=$('.nav-inner a[data-i="'+k+'"]'); if(a) $('span',bands[n]).textContent=a.textContent;});
     $('.countdown').textContent=diff>0?l.left(diff):trip>=0?l.now(trip+1):l.done;
     rb.forEach(function(b,n){$('.dd',b).textContent=lang()==='ja'?(dates[n][1]+2)+'/'+dates[n][0]:dates[n][0]+' '+l.month[dates[n][1]]; b.setAttribute('aria-label',l.day+' '+(n+1));});
     $('span',tabs[0]).textContent=l.plan;
