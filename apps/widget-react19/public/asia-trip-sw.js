@@ -1,6 +1,6 @@
 /* Offline support for the Asia trip page only.
    Scope = the page URL itself, so it never touches the rest of the site. */
-const VER = 'asia-trip-v3';
+const VER = 'asia-trip-v4';
 const PAGE = new URL(self.registration.scope).pathname;          // e.g. /asia-trip.html
 const SIBLINGS = [];
 

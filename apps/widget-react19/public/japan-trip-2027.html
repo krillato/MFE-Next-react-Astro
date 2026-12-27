@@ -1626,6 +1626,7 @@ var PH={"rows":["dmk","kix","icoca","haruka","kyotosta","ramen","kyotobus","kink
     a.addEventListener('click',function(){var s=$(t[0]); if(s.classList.contains('fold')&&!s.classList.contains('open')) $('.section-head',s).click(); mark(n);});
     return a;
   });
+  var other=el('a','tab',icon('p')+'<span></span>'); other.href='asia-trip.html'; inner.appendChild(other);
   function mark(n){tabs.forEach(function(a,i){if(i===n) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');});}
   mark(0);
 
@@ -1651,6 +1652,7 @@ var PH={"rows":["dmk","kix","icoca","haruka","kyotosta","ramen","kyotobus","kink
     $('span',tabs[0]).textContent=l.plan;
     ['c1','c3','c7'].forEach(function(k,n){var src=$('.nav-inner a[data-i="'+k+'"]'); $('span',tabs[n+1]).textContent=src?src.textContent:'';});
     $('h2',full).textContent=l.more;
+    $('span',other).textContent=['ทริปจีน','China trips','中国の旅'][i-1];
     paintShin(); paintMaps(); budget(mode); clean();
     $$('figure.ph').forEach(function(f){
       $('span',f).textContent=+f.dataset.g?['ภาพประกอบ:','Illustration:','イメージ:'][i-1]:['ภาพ:','Photo:','写真:'][i-1];

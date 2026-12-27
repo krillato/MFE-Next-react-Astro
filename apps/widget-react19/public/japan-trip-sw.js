@@ -1,6 +1,6 @@
 /* Offline support for the Japan trip page only.
    Scope = the page URL itself, so it never touches the rest of the site. */
-const VER = 'japan-trip-v13';
+const VER = 'japan-trip-v14';
 const PAGE = new URL(self.registration.scope).pathname;          // e.g. /japan-trip-2027.html
 const SIBLINGS = ['japan-trip-manifest.webmanifest', 'japan-trip-icon.svg', 'japan-trip-touch.png'].map(f => new URL(f, self.registration.scope).pathname);
 
