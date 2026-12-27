@@ -467,6 +467,34 @@ figure.ph figcaption{font-size:.68rem;color:var(--ink-soft);margin-top:4px;line-
 figure.ph a{color:inherit;}
 .more{padding-left:16px;}
 @media (min-width:700px){.more{padding-left:100px;}}
+.tm{background:var(--paper);border-radius:12px;padding:12px;margin:8px 0 16px}
+.tm-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tm-replay{min-height:44px;padding:0 12px;border:1px solid #8884;border-radius:8px;background:none;color:inherit;font:inherit;font-size:14px;cursor:pointer}
+.tm svg{display:block;width:100%;max-height:420px;margin:8px 0;border-radius:8px;background-color:#8881;background-image:linear-gradient(#8882 1px,transparent 1px),linear-gradient(90deg,#8882 1px,transparent 1px);background-size:32px 32px}
+.tm line{stroke:var(--c);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;animation:tm-draw .45s linear both}
+.tm g{animation:tm-pop .3s ease-out both}
+.tm circle{fill:var(--paper);stroke:var(--c);stroke-width:3}
+.tm text{fill:var(--ink);font-size:11px;font-weight:600;text-anchor:middle}
+@keyframes tm-draw{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}to{stroke-dashoffset:0}}
+@keyframes tm-pop{from{opacity:0;transform:scale(.4)}}
+.tm-sum{margin:0;font-size:14px;font-variant-numeric:tabular-nums}
+.tm summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-size:14px;text-decoration:underline}
+.tm ol{list-style:none;margin:0;padding:0}
+.tm-stop{display:flex;gap:12px;align-items:center;min-height:44px}
+.tm-stop b{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--c);display:grid;place-items:center;font-size:12px}
+.tm a{color:inherit}
+.tm-stop a{flex:1;font-size:14px;padding:6px 0}
+.tm-stop small{display:block;opacity:.7}
+.tm-leg{display:flex;justify-content:space-between;align-items:center;margin-left:11px;padding-left:24px;border-left:2px solid var(--c);font-size:12px;opacity:.85;font-variant-numeric:tabular-nums}
+.tm-leg a{display:inline-flex;align-items:center;min-height:36px;padding:0 8px}
+.tm-day{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;border:1px solid #8884;border-radius:8px;font-size:14px;text-decoration:none}
+.tm-note{font-size:12px;opacity:.7;margin:8px 0 0}
+.tm-pin{flex:none;width:44px;height:44px;display:grid;place-items:center;color:var(--c)}
+.tm-pin svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){.tm line,.tm g{animation:none}}
+details.stop>summary:has(.tm-pin){grid-template-columns:52px 32px 1fr 44px 16px}
+details.stop>summary .tm-pin svg{width:20px;height:20px}
+.daymap{margin:0 0 8px}
 </style>
 </head>
 <body>
@@ -1207,6 +1235,69 @@ figure.ph a{color:inherit;}
 </script>
 <script id="ui-titles" type="application/json">[["p","ไปสนามบินดอนเมือง","Head to Don Mueang","ドンムアン空港へ"],["p","ถึง KIX","Land at KIX","関西空港に到着"],["k","รับ WiFi และ ICOCA","Get WiFi and ICOCA","WiFiとICOCA"],["t","Haruka เข้าเกียวโต","Haruka to Kyoto","はるかで京都へ"],["h","ฝากกระเป๋าที่โรงแรม","Drop bags at hotel","ホテルに荷物を預ける"],["f","ราเมงที่สถานีเกียวโต","Ramen at Kyoto Station","京都駅でラーメン"],["b","บัส 205 ไปคินคะคุจิ","Bus 205 to Kinkaku-ji","205系統で金閣寺へ"],["s","คินคะคุจิ วัดทอง","Kinkaku-ji","金閣寺"],["r","ว่าง หรือแวะ Ryoan-ji","Free, or Ryoan-ji","自由時間・龍安寺"],["b","บัสกลับสถานีเกียวโต","Bus back to the station","バスで京都駅へ"],["h","เช็กอิน","Check in","チェックイン"],["r","พักผ่อน","Rest","休憩"],["f","ทงคัตสึ Katsukura","Katsukura tonkatsu","かつくら"],["t","รถไฟไป Inari","Train to Inari","稲荷駅へ"],["s","ฟูชิมิอินาริ","Fushimi Inari","伏見稲荷大社"],["t","กลับสถานีเกียวโต","Back to Kyoto Station","京都駅へ戻る"],["f","อุด้งมื้อเช้า","Udon breakfast","朝うどん"],["t","รถไฟไปอาราชิยามะ","Train to Arashiyama","嵐山へ"],["s","ป่าไผ่ และเทนริวจิ","Bamboo grove, Tenryu-ji","竹林と天龍寺"],["f","โซบะริมแม่น้ำ","Riverside soba","川沿いのそば"],["t","กลับสถานีเกียวโต","Back to Kyoto Station","京都駅へ戻る"],["t","รถไฟไปอุจิ","Train to Uji","宇治へ"],["s","วัดเบียวโดอิน","Byodo-in","平等院"],["s","ศาลเจ้าอุจิงามิ และถนนมัทฉะ","Ujigami Shrine, matcha street","宇治上神社と抹茶通り"],["t","กลับสถานีเกียวโต","Back to Kyoto Station","京都駅へ戻る"],["r","ว่าง หรือแวะตลาดนิชิกิ","Free, or Nishiki Market","自由時間・錦市場"],["f","เกี๊ยวซ่า Motoi","Motoi Gyoza","Motoi餃子"],["r","กลับที่พัก","Back to hotel","ホテルへ"],["f","กาแฟมื้อเช้า OGAWA","OGAWA coffee","小川珈琲"],["b","บัส EX100 ไปเฮอัน","Bus EX100 to Heian","EX100で平安神宮へ"],["s","ศาลเจ้าเฮอัน","Heian Shrine","平安神宮"],["w","เส้นทางนักปราชญ์","Philosopher's Path","哲学の道"],["f","ยุโดฟุ นันเซนจิ","Yudofu at Nanzen-ji","南禅寺の湯豆腐"],["s","กิงคะคุจิ วัดเงิน","Ginkaku-ji","銀閣寺"],["w","เดินย่านฮิงาชิยามะ","Walk Higashiyama","東山散策"],["s","คิโยมิสึเดระ","Kiyomizu-dera","清水寺"],["r","ว่าง ชิมของว่าง","Free, snacks","自由時間"],["b","บัสไปกิอง","Bus to Gion","バスで祇園へ"],["w","กิอง และแม่น้ำคาโมะ","Gion and Kamo River","祇園と鴨川"],["f","อิซากายะส่งท้าย","Farewell izakaya","居酒屋"],["h","จัดกระเป๋า","Pack up","荷造り"],["r","ตื่น เก็บกระเป๋า","Wake and pack","起床・荷造り"],["h","เช็กเอาท์","Check out","チェックアウト"],["t","JR ไปโอซาก้า","JR to Osaka","JRで大阪へ"],["t","Metro ไป Namba","Metro to Namba","地下鉄で難波へ"],["h","ฝากกระเป๋าที่ APA","Drop bags at APA","APAに荷物を預ける"],["t","รถไฟไปโกเบ","Train to Kobe","神戸へ"],["f","เนื้อโกเบ","Kobe beef lunch","神戸牛ランチ"],["w","Kitano และ Harborland","Kitano and Harborland","北野とハーバーランド"],["r","ว่าง คาเฟ่ริมท่าเรือ","Free, harbor cafe","自由時間"],["t","กลับ Namba","Back to Namba","難波へ"],["h","เช็กอิน APA","Check in at APA","APAチェックイン"],["f","คุชิคัตสึ Daruma","Daruma kushikatsu","串カツだるま"],["f","มื้อเช้า Komeda","Komeda breakfast","コメダ珈琲"],["t","รถไฟไป USJ","Train to USJ","USJへ"],["s","เต็มวันที่ USJ","All day at USJ","USJで一日"],["f","มื้อเที่ยงในสวนสนุก","Lunch in the park","パークでランチ"],["f","Rainforest Cafe","Rainforest Cafe","Rainforest Cafe"],["t","กลับ Namba","Back to Namba","難波へ"],["f","ตื่นเช้า","Early start","早起き・朝食"],["k","ซื้อตั๋วโคยะซัง","Buy Koyasan ticket","高野山きっぷを買う"],["t","รถไฟ Koya","Limited Express Koya","特急こうや"],["c","กระเช้า และรถเมล์","Cable car and bus","ケーブルとバス"],["s","โอคุโนอิน","Okunoin","奥之院"],["f","อาหารวัด Shojin","Temple lunch","精進料理"],["s","Danjo Garan และ Kongobuji","Danjo Garan, Kongobuji","壇上伽藍と金剛峯寺"],["r","ว่าง ซื้อของฝาก","Free, souvenirs","自由時間・お土産"],["c","กระเช้าลงเขา","Cable car down","下山"],["t","รถไฟกลับ Namba","Train to Namba","難波へ"],["f","มื้อเย็น แล้วแต่แรง","Dinner, open","夕食（自由）"],["f","ตื่น มื้อเช้า","Wake and breakfast","起床・朝食"],["t","Midosuji ไป Minoh","Midosuji to Minoh","御堂筋線で箕面へ"],["b","บัสไป Katsuoji","Bus to Katsuoji","バスで勝尾寺へ"],["s","วัดดารุมะ Katsuoji","Katsuoji daruma temple","勝尾寺"],["b","บัสกลับ Minoh","Bus back to Minoh","バスで箕面へ"],["f","Ringer Hut","Ringer Hut","リンガーハット"],["t","แยกทีม ไปปราสาท","Split, to the castle","大阪城へ"],["t","ไป Tennoji","To Tennoji","天王寺へ"],["s","ปราสาทโอซาก้า","Osaka Castle","大阪城"],["s","Abeno Harukas","Abeno Harukas","あべのハルカス"],["r","ว่าง หรือ Shitennoji","Free, or Shitennoji","自由時間・四天王寺"],["t","JR ไปอุเมดะ","JR to Umeda","JRで梅田へ"],["t","Midosuji ไปอุเมดะ","Midosuji to Umeda","御堂筋線で梅田へ"],["r","เดินเล่นอุเมดะ","Stroll Umeda","梅田散策"],["s","ชมพระอาทิตย์ตก Umeda Sky","Sunset at Umeda Sky","梅田スカイの夕日"],["f","มื้อเย็น HEP FIVE","Dinner at HEP FIVE","HEP FIVEで夕食"],["t","กลับ Namba","Back to Namba","難波へ"],["f","มื้อเช้า","Breakfast","朝食"],["t","Kintetsu ไปนารา","Kintetsu to Nara","近鉄で奈良へ"],["s","Kasuga Taisha และกวาง","Kasuga Taisha and deer","春日大社と鹿"],["f","ข้าวหม้อดิน","Kamameshi lunch","釜めし"],["t","กลับ Namba","Back to Namba","難波へ"],["t","ไป Osakako","To Osakako","大阪港へ"],["s","Kaiyukan","Kaiyukan Aquarium","海遊館"],["s","ชิงช้าสวรรค์เทมโปซาน","Tempozan Ferris wheel","天保山大観覧車"],["t","กลับ Namba","Back to Namba","難波へ"],["r","ว่าง ช้อปเบาๆ","Free, shopping","自由時間"],["f","ยากินิกุส่งท้าย","Farewell yakiniku","焼肉"],["h","จัดกระเป๋า","Pack up","荷造り"],["h","จัดกระเป๋าให้เรียบร้อย","Finish packing","荷造り"],["f","ตลาด Kuromon","Kuromon Market","黒門市場"],["g","ช้อปรอบเก็บตก","Last shopping","買い物"],["h","เช็กเอาท์","Check out","チェックアウト"],["s","ศาลเจ้านัมบะยาซากะ","Namba Yasaka Shrine","難波八阪神社"],["r","ว่าง 6 ชม.","Free for 6 hours","自由時間（6時間）"],["g","รับกระเป๋า","Collect bags","荷物を受け取る"],["t","Rapi:t ไป KIX","Rapi:t to KIX","ラピートで関空へ"],["p","เช็กอินที่ KIX","Airport check-in","搭乗手続き"],["r","รอขึ้นเครื่อง","Wait to board","搭乗待ち"],["p","บินกลับกรุงเทพฯ","Fly home","帰国便"]]</script>
 <script id="ui-js">
+var TM=(function(){
+  var W=320,H=240,PAD=20;
+  var TXT={th:{map:'แผนที่เส้นทาง',list:'รายการจุดและระยะทาง',replay:'เล่นอีกครั้ง',day:'เปิดเส้นทางทั้งวัน',dir:'ดูเส้นทาง',pin:'เปิดใน Google Maps',near:'ใกล้กัน',m:' ม.',km:' กม.',sum:'รวมประมาณ ',note:'ระยะเป็นเส้นตรงโดยประมาณ กด "ดูเส้นทาง" เพื่อดูระยะและเวลาเดินทางจริง จุดที่ไกลมากถูกย่อเข้ามาให้ดูง่าย'},
+    en:{map:'Route map',list:'Stops and distances',replay:'Replay',day:'Open the whole day',dir:'Directions',pin:'Open in Google Maps',near:'next door',m:' m',km:' km',sum:'About ',note:'Straight-line distances, approximate. Tap Directions for real distance and time. Far places are pulled closer to fit.'},
+    ja:{map:'ルート地図',list:'地点と距離',replay:'もう一度',day:'1日のルートを開く',dir:'経路',pin:'Google マップで開く',near:'すぐ近く',m:' m',km:' km',sum:'合計 約',note:'距離は直線の概算です。「経路」で実際の距離と時間を確認できます。遠い地点は縮めて表示しています。'}};
+  var E=encodeURIComponent;
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+  function search(q){return 'https://www.google.com/maps/search/?api=1&query='+E(q);}
+  function dir(a,b,way){return 'https://www.google.com/maps/dir/?api=1&origin='+E(a)+'&destination='+E(b)+(way&&way.length?'&waypoints='+way.map(E).join('%7C'):'');}
+  function km(a,b){var r=Math.PI/180,x=Math.pow(Math.sin((b.lat-a.lat)*r/2),2)+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.pow(Math.sin((b.lon-a.lon)*r/2),2);return 12742*Math.asin(Math.sqrt(x));}
+  function fmt(d,t){if(d<0.1) return t.near; return d<1?Math.round(d*100)*10+t.m:(d<10?d.toFixed(1):Math.round(d))+t.km;}
+  function med(a){a=a.slice().sort(function(x,y){return x-y;});return (a[(a.length-1)>>1]+a[a.length>>1])/2;}
+  function layout(u){
+    var la=med(u.map(function(p){return p.lat;})),lo=med(u.map(function(p){return p.lon;})),k=Math.cos(la*Math.PI/180);
+    var q=u.map(function(p){var x=(p.lon-lo)*111*k,y=(la-p.lat)*111,r=Math.sqrt(x*x+y*y),f=r?(Math.sqrt(r+0.4)-Math.sqrt(0.4))/r:0;return {x:x*f,y:y*f};});
+    var xs=q.map(function(p){return p.x;}),ys=q.map(function(p){return p.y;});
+    var x0=Math.min.apply(0,xs),x1=Math.max.apply(0,xs),y0=Math.min.apply(0,ys),y1=Math.max.apply(0,ys);
+    var s=Math.min((W-2*PAD)/((x1-x0)||1),(H-2*PAD)/((y1-y0)||1));
+    q.forEach(function(p){p.x=W/2+(p.x-(x0+x1)/2)*s;p.y=H/2+(p.y-(y0+y1)/2)*s;});
+    for(var n=0;n<120;n++) for(var i=0;i<q.length;i++) for(var j=i+1;j<q.length;j++){
+      var a=q[i],b=q[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<25){ if(d<0.1){dx=Math.cos(j);dy=Math.sin(j);d=1;} var m=(25-d)/2/d; a.x-=dx*m;a.y-=dy*m;b.x+=dx*m;b.y+=dy*m; }
+      [a,b].forEach(function(p){p.x=Math.max(13,Math.min(W-13,p.x));p.y=Math.max(13,Math.min(H-13,p.y));});
+    }
+    return q;
+  }
+  /* pts: [{name,sub,q,lat,lon}] in visiting order */
+  function html(pts,lang,title){
+    var t=TXT[lang]||TXT.th,seq=[],u=[],idx={};
+    /* drop the international legs: a point thousands of km away would squash the whole map */
+    var la=med(pts.map(function(p){return p.lat;})),lo=med(pts.map(function(p){return p.lon;}));
+    pts=pts.filter(function(p){return km({lat:la,lon:lo},p)<400;});
+    pts.forEach(function(p){
+      var key=p.lat.toFixed(4)+','+p.lon.toFixed(4);
+      if(!(key in idx)){idx[key]=u.length;u.push(p);}
+      if(!seq.length||seq[seq.length-1].i!==idx[key]) seq.push({i:idx[key],p:u[idx[key]]});
+    });
+    if(seq.length<2) return '';
+    var q=layout(u),lines='',nodes='',list='',total=0,seen={},step=0.45;
+    seq.forEach(function(s,n){
+      var a=q[s.i];
+      if(n){var b=q[seq[n-1].i];lines+='<line x1="'+b.x.toFixed(1)+'" y1="'+b.y.toFixed(1)+'" x2="'+a.x.toFixed(1)+'" y2="'+a.y.toFixed(1)+'" pathLength="1" style="animation-delay:'+((n-1)*step)+'s"/>';}
+      if(!seen[s.i]){seen[s.i]=1;nodes+='<g style="animation-delay:'+(n*step)+'s;transform-origin:'+a.x.toFixed(1)+'px '+a.y.toFixed(1)+'px"><circle cx="'+a.x.toFixed(1)+'" cy="'+a.y.toFixed(1)+'" r="11"/><text x="'+a.x.toFixed(1)+'" y="'+(a.y+4).toFixed(1)+'">'+(s.i+1)+'</text></g>';}
+    });
+    seq.forEach(function(s,n){
+      if(n){var p=seq[n-1].p,d=km(p,s.p);total+=d;list+='<li class="tm-leg"><span>'+fmt(d,t)+'</span><a href="'+dir(p.q,s.p.q)+'" target="_blank" rel="noopener">'+t.dir+'</a></li>';}
+      list+='<li class="tm-stop"><b>'+(s.i+1)+'</b><a href="'+search(s.p.q)+'" target="_blank" rel="noopener">'+esc(s.p.name)+(s.p.sub?'<small>'+esc(s.p.sub)+'</small>':'')+'</a></li>';
+    });
+    var mid=seq.slice(1,-1).map(function(s){return s.p.q;}).slice(0,9);
+    return '<div class="tm"><div class="tm-head"><strong>'+esc(title||t.map)+'</strong><button type="button" class="tm-replay">'+t.replay+'</button></div>'+
+      '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(title||t.map)+'">'+lines+nodes+'</svg>'+
+      '<p class="tm-sum">'+t.sum+fmt(total,t)+'</p><details><summary>'+t.list+' ('+seq.length+')</summary><ol>'+list+'</ol></details>'+
+      '<a class="tm-day" href="'+dir(seq[0].p.q,seq[seq.length-1].p.q,mid)+'" target="_blank" rel="noopener">'+t.day+' · Google Maps</a><p class="tm-note">'+t.note+'</p></div>';
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.tm-replay'); if(!b) return;
+    var s=b.closest('.tm').querySelector('svg'),c=s.cloneNode(true); s.parentNode.replaceChild(c,s);
+  });
+  var PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>';
+  function pin(q,lang){var t=TXT[lang]||TXT.th;return '<a class="tm-pin" href="'+search(q)+'" target="_blank" rel="noopener" aria-label="'+t.pin+': '+esc(q)+'" title="'+t.pin+'">'+PIN+'</a>';}
+  return {html:html,pin:pin,search:search,text:TXT};
+})();
+var MP={"rows":[["Don Mueang International Airport","Don Mueang International Airport",13.9126,100.6068],["Kansai International Airport Terminal 1","Kansai International Airport Terminal 1",34.4347,135.244],["Kansai International Airport Terminal 1","Kansai International Airport Terminal 1",34.4347,135.244],["Kyoto Station","Kyoto Station",34.98535,135.75877],["Wander Kyoto Nanajo","Wander Kyoto Nanajo",34.989,135.7545],["Kyoto Ramen Koji","Kyoto Ramen Koji",34.9856,135.7585],["Kyoto Station","Kyoto Station",34.98535,135.75877],["Kinkaku-ji","Kinkaku-ji",35.03953,135.72954],["Ryoan-ji","Ryoan-ji",35.03346,135.71809],["Kyoto Station","Kyoto Station",34.98535,135.75877],["Wander Kyoto Nanajo","Wander Kyoto Nanajo",34.989,135.7545],["Wander Kyoto Nanajo","Wander Kyoto Nanajo",34.989,135.7545],["Katsukura Kyoto Station Porta","Katsukura Kyoto Station Porta",34.9852,135.759],["JR Inari Station","JR Inari Station",34.96674,135.77084],["Fushimi Inari Taisha","Fushimi Inari Taisha",34.96752,135.77971],["Kyoto Station","Kyoto Station",34.98535,135.75877],["Kyoto Station","Kyoto Station",34.98535,135.75877],["JR Saga-Arashiyama Station","JR Saga-Arashiyama Station",35.01878,135.68141],["Tenryu-ji Temple Arashiyama","Tenryu-ji Temple Arashiyama",35.01622,135.67294],["Arashiyama Yoshimura soba","Arashiyama Yoshimura soba",35.013,135.6778],["Kyoto Station","Kyoto Station",34.98535,135.75877],["JR Uji Station","JR Uji Station",34.89041,135.80071],["Byodo-in","Byodo-in",34.8895,135.80745],["Ujigami Shrine","Ujigami Shrine",34.89205,135.81146],["Kyoto Station","Kyoto Station",34.98535,135.75877],["Nishiki Market","Nishiki Market",35.00502,135.76557],["Gyoza Motoi Kyoto","Gyoza Motoi Kyoto",34.999,135.76],["Wander Kyoto Nanajo","Wander Kyoto Nanajo",34.989,135.7545],["Ogawa Coffee Kyoto Station","Ogawa Coffee Kyoto Station",34.986,135.758],["Heian Shrine","Heian Shrine",35.01607,135.7829],["Heian Shrine","Heian Shrine",35.01607,135.7829],["Philosopher's Path Kyoto","Philosopher's Path Kyoto",35.01886,135.79447],["Nanzenji Junsei yudofu","Nanzenji Junsei yudofu",35.0118,135.791],["Ginkaku-ji","Ginkaku-ji",35.0269,135.79837],["Ninenzaka Kyoto","Ninenzaka Kyoto",34.99845,135.78084],["Kiyomizu-dera","Kiyomizu-dera",34.9943,135.78444],["Ninenzaka Kyoto","Ninenzaka Kyoto",34.99845,135.78084],["Gion Kyoto Hanamikoji","Gion Kyoto Hanamikoji",35.00448,135.77514],["Gion Kyoto Hanamikoji","Gion Kyoto Hanamikoji",35.00448,135.77514],["izakaya Pontocho Kyoto","izakaya Pontocho Kyoto",35.005,135.7708],["Wander Kyoto Nanajo","Wander Kyoto Nanajo",34.989,135.7545],["Wander Kyoto Nanajo","Wander Kyoto Nanajo",34.989,135.7545],["Wander Kyoto Nanajo","Wander Kyoto Nanajo",34.989,135.7545],["JR Osaka Station","JR Osaka Station",34.70251,135.49618],["Namba Station Osaka","Namba Station Osaka",34.66725,135.49972],["APA Hotel Namba-Eki Higashi","APA Hotel Namba-Eki Higashi",34.666,135.5045],["Sannomiya Station Kobe","Sannomiya Station Kobe",34.69486,135.19509],["Kobe beef Sannomiya","Kobe beef Sannomiya",34.6945,135.1925],["Kobe Harborland","Kobe Harborland",34.67851,135.18031],["Kobe Harborland","Kobe Harborland",34.67851,135.18031],["Namba Station Osaka","Namba Station Osaka",34.66725,135.49972],["APA Hotel Namba-Eki Higashi","APA Hotel Namba-Eki Higashi",34.666,135.5045],["Kushikatsu Daruma Namba","Kushikatsu Daruma Namba",34.6685,135.502],["Komeda Coffee Namba","Komeda Coffee Namba",34.6665,135.503],["Universal Studios Japan","Universal Studios Japan",34.66564,135.43245],["Universal Studios Japan","Universal Studios Japan",34.66564,135.43245],["Universal Studios Japan","Universal Studios Japan",34.66564,135.43245],["Rainforest Cafe Universal CityWalk Osaka","Rainforest Cafe Universal CityWalk Osaka",34.6668,135.437],["Namba Station Osaka","Namba Station Osaka",34.66725,135.49972],["APA Hotel Namba-Eki Higashi","APA Hotel Namba-Eki Higashi",34.666,135.5045],["Nankai Namba Station ticket counter","Nankai Namba Station ticket counter",34.6638,135.5019],["Gokurakubashi Station","Gokurakubashi Station",34.234,135.58227],["Koyasan Station","Koyasan Station",34.2243,135.5944],["Okunoin Koyasan","Okunoin Koyasan",34.21878,135.60537],["shojin ryori Koyasan","shojin ryori Koyasan",34.2135,135.588],["Danjo Garan","Danjo Garan",34.2131,135.5801],["Danjo Garan","Danjo Garan",34.2131,135.5801],["Koyasan Station","Koyasan Station",34.2243,135.5944],["Namba Station Osaka","Namba Station Osaka",34.66725,135.49972],["Namba Station Osaka","Namba Station Osaka",34.66725,135.49972],["APA Hotel Namba-Eki Higashi","APA Hotel Namba-Eki Higashi",34.666,135.5045],["Minoh-kayano Station","Minoh-kayano Station",34.8321,135.48924],["Minoh-kayano Station","Minoh-kayano Station",34.8321,135.48924],["Katsuo-ji Temple Minoh","Katsuo-ji Temple Minoh",34.86562,135.49226],["Minoh-kayano Station","Minoh-kayano Station",34.8321,135.48924],["Ringer Hut Minoh","Ringer Hut Minoh",34.832,135.4905],["Osaka Castle","Osaka Castle",34.68737,135.52586],["Tennoji Station","Tennoji Station",34.64905,135.5132],["Osaka Castle","Osaka Castle",34.68737,135.52586],["Abeno Harukas","Abeno Harukas",34.64577,135.51401],["Shitennoji Temple","Shitennoji Temple",34.65472,135.5168],["JR Osaka Station","JR Osaka Station",34.70251,135.49618],["Umeda Osaka","Umeda Osaka",34.70341,135.49759],["Umeda Osaka","Umeda Osaka",34.70341,135.49759],["Umeda Sky Building","Umeda Sky Building",34.70529,135.49053],["HEP FIVE","HEP FIVE",34.70406,135.50038],["Namba Station Osaka","Namba Station Osaka",34.66725,135.49972],["APA Hotel Namba-Eki Higashi","APA Hotel Namba-Eki Higashi",34.666,135.5045],["Kintetsu-Nara Station","Kintetsu-Nara Station",34.68444,135.82814],["Kasuga Taisha","Kasuga Taisha",34.68051,135.84607],["Kamameshi Shizuka Nara Park","Kamameshi Shizuka Nara Park",34.685,135.8385],["Namba Station Osaka","Namba Station Osaka",34.66725,135.49972],["Osakako Station","Osakako Station",34.65348,135.43379],["Osaka Aquarium Kaiyukan","Osaka Aquarium Kaiyukan",34.65516,135.42939],["Tempozan Giant Ferris Wheel","Tempozan Giant Ferris Wheel",34.6562,135.43097],["Namba Station Osaka","Namba Station Osaka",34.66725,135.49972],["Shinsaibashi Shopping Street","Shinsaibashi Shopping Street",34.66929,135.5013],["yakiniku Namba","yakiniku Namba",34.6675,135.5015],["APA Hotel Namba-Eki Higashi","APA Hotel Namba-Eki Higashi",34.666,135.5045],["APA Hotel Namba-Eki Higashi","APA Hotel Namba-Eki Higashi",34.666,135.5045],["Kuromon Market","Kuromon Market",34.66533,135.50698],["Shinsaibashi Shopping Street","Shinsaibashi Shopping Street",34.66929,135.5013],["APA Hotel Namba-Eki Higashi","APA Hotel Namba-Eki Higashi",34.666,135.5045],["Namba Yasaka Shrine","Namba Yasaka Shrine",34.66148,135.49673],["Shinsaibashi Shopping Street","Shinsaibashi Shopping Street",34.66929,135.5013],["APA Hotel Namba-Eki Higashi","APA Hotel Namba-Eki Higashi",34.666,135.5045],["Kansai International Airport Terminal 1","Kansai International Airport Terminal 1",34.4347,135.244],["Kansai International Airport Terminal 1","Kansai International Airport Terminal 1",34.4347,135.244],["Kansai International Airport Terminal 1","Kansai International Airport Terminal 1",34.4347,135.244],["Kansai International Airport Terminal 1","Kansai International Airport Terminal 1",34.4347,135.244]],"shin":[[["JR Osaka Station","JR Osaka Station",34.70251,135.49618],["Takayama Station","Takayama Station",36.1411,137.2514],["Takayama Station","Takayama Station",36.1411,137.2514],["hotel Takayama Station","hotel Takayama Station",36.1405,137.253],["Takayama Old Town Sanmachi Suji","Takayama Old Town Sanmachi Suji",36.1413,137.2596],["hotel Takayama Station","hotel Takayama Station",36.1405,137.253]],[["hotel Takayama Station","hotel Takayama Station",36.1405,137.253],["hotel Takayama Station","hotel Takayama Station",36.1405,137.253],["Takayama Nohi Bus Center","Takayama Nohi Bus Center",36.1415,137.251],["Takayama Nohi Bus Center","Takayama Nohi Bus Center",36.1415,137.251],["Shinhotaka Ropeway","Shinhotaka Ropeway",36.28554,137.57523],["Shinhotaka Ropeway","Shinhotaka Ropeway",36.28554,137.57523],["Nishihotakaguchi Station Shinhotaka Ropeway","Nishihotakaguchi Station Shinhotaka Ropeway",36.2862,137.5947],["Shinhotaka Ropeway","Shinhotaka Ropeway",36.28554,137.57523],["Takayama Station","Takayama Station",36.1411,137.2514],["Takayama Station","Takayama Station",36.1411,137.2514],["Takayama Station","Takayama Station",36.1411,137.2514],["APA Hotel Namba-Eki Higashi","APA Hotel Namba-Eki Higashi",34.666,135.5045]]]};
 /* Day 5C: Shin-Hotaka overnight. Data is [th,en,ja]. */
 var SH={
  head:['ชินโฮตากะ ค้าง 1 คืน','Shin-Hotaka, one night','新穂高 1泊2日'],
@@ -1416,6 +1507,26 @@ var PH={"rows":["dmk","kix","icoca","haruka","kyotosta","ramen","kyotobus","kink
     });
     $('button',seg6).textContent=l.orig;
   }
+
+  /* Google Maps pin on every activity + animated route map per day */
+  function addPin(d,p){ if(!p) return; var s=$('summary',d), c=$('.chev',s); c.insertAdjacentHTML('beforebegin',TM.pin(p[0],lang())); }
+  var MAPTITLE={th:'วันนี้ไปไหนบ้าง',en:'Where we go today',ja:'今日の行き先'};
+  function mapBox(before){ var b=el('div','daymap'); before.parentNode.insertBefore(b,before); return b; }
+  var dayMaps=days.map(function(d){var all=$$('details.stop',d); return all.length?{box:mapBox(all[0]),ids:all.map(function(x){return +x.dataset.i;})}:null;}).filter(Boolean);
+  var shinMaps=shin.map(function(d,n){return {box:mapBox($('details.stop',d)),n:n};});
+  function paintMaps(){
+    var g=lang(), k=IDX[g]-1;
+    var pt=function(p,sub){return {name:p[1],sub:sub,q:p[0],lat:p[2],lon:p[3]};};
+    dayMaps.forEach(function(m){
+      var list=function(skip){return m.ids.filter(function(i){return stops[i]&&stops[i].team!==skip;}).map(function(i){return pt(MP.rows[i],T[i][k+1]);});};
+      var split=m.ids.some(function(i){return stops[i].team;});
+      m.box.innerHTML=split?TM.html(list('b'),g,MAPTITLE[g]+' · '+L[g].a)+TM.html(list('a'),g,MAPTITLE[g]+' · '+L[g].b):TM.html(list('x'),g,MAPTITLE[g]);
+    });
+    shinMaps.forEach(function(m){m.box.innerHTML=TM.html(SH.rows[m.n].map(function(r,i){return pt(MP.shin[m.n][i],r[2][k]);}),g,MAPTITLE[g]);});
+    $$('.tm-pin').forEach(function(a){a.title=TM.text[g].pin;});
+  }
+  stops.forEach(function(s,i){addPin(s.d,MP.rows[i]);});
+  shin.forEach(function(box,d){$$('details.stop',box).forEach(function(x,n){addPin(x,MP.shin[d][n]);});});
   days[4].parentNode.insertBefore(seg,days[4]);
   var route=el('div','route');
   var bands=[['k','1/4'],['o','4/9'],['s','5/7']].map(function(b){var e=el('div','band '+b[0],'<span></span>'); e.style.gridColumn=b[1]; route.appendChild(e); return e;});
@@ -1540,7 +1651,7 @@ var PH={"rows":["dmk","kix","icoca","haruka","kyotosta","ramen","kyotobus","kink
     $('span',tabs[0]).textContent=l.plan;
     ['c1','c3','c7'].forEach(function(k,n){var src=$('.nav-inner a[data-i="'+k+'"]'); $('span',tabs[n+1]).textContent=src?src.textContent:'';});
     $('h2',full).textContent=l.more;
-    paintShin(); budget(mode); clean();
+    paintShin(); paintMaps(); budget(mode); clean();
     $$('figure.ph').forEach(function(f){
       $('span',f).textContent=+f.dataset.g?['ภาพประกอบ:','Illustration:','イメージ:'][i-1]:['ภาพ:','Photo:','写真:'][i-1];
       var st=$('.st',f.closest('details')); $('img',f).alt=st?st.textContent:'';
