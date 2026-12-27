@@ -408,6 +408,29 @@ button,.fold>.section-head,details>summary,.cl-card li{touch-action:manipulation
 }
 
 .plan>.callout{display:none;}
+
+/* Shin-Hotaka */
+.shin .peak{position:relative;border-radius:20px;overflow:hidden;background:var(--kyoto-soft);margin-bottom:16px;}
+.shin .peak svg{display:block;width:100%;height:150px;}
+.shin .far{fill:var(--kyoto);opacity:.28;}
+.shin .near{fill:var(--paper);}
+.shin .cable,.shin .car path{stroke:var(--ink-soft);stroke-width:1.2;fill:none;}
+.shin .car rect{fill:var(--osaka);}
+.shin .car{transform:translate(150px,55px);}
+.shin.on .car{animation:ride 2.4s var(--ease) both;}
+@keyframes ride{from{transform:translate(20px,107px);}}
+.shin .pt{position:absolute;left:16px;top:12px;display:flex;flex-direction:column;}
+.shin .pt strong{font-size:1.15rem;font-weight:600;}
+.shin .pt span{font-size:.85rem;color:var(--ink-soft);}
+.shin .pday{font-weight:600;font-size:.95rem;margin:0 0 8px;}
+details.info{margin:8px 0 0;background:var(--paper);}
+details.info>summary{min-height:52px;padding:8px 16px;font-weight:500;font-size:.95rem;justify-content:space-between;}
+details.info>summary .chev{width:14px;height:14px;}
+details.info ul{margin:0;padding:0 16px 16px 34px;font-size:.9rem;color:var(--ink-soft);animation:rise .25s var(--ease);}
+details.info li{margin-top:6px;}
+.srcs{font-size:.8rem;color:var(--ink-soft);margin:16px 0 0;}
+.srcs a{display:inline-block;min-height:32px;line-height:32px;margin-right:16px;color:var(--kyoto);}
+.seg button{padding:0 4px;}
 </style>
 </head>
 <body>
@@ -1148,6 +1171,34 @@ button,.fold>.section-head,details>summary,.cl-card li{touch-action:manipulation
 </script>
 <script id="ui-titles" type="application/json">[["p","ไปสนามบินดอนเมือง","Head to Don Mueang","ドンムアン空港へ"],["p","ถึง KIX","Land at KIX","関西空港に到着"],["k","รับ WiFi และ ICOCA","Get WiFi and ICOCA","WiFiとICOCA"],["t","Haruka เข้าเกียวโต","Haruka to Kyoto","はるかで京都へ"],["h","ฝากกระเป๋าที่โรงแรม","Drop bags at hotel","ホテルに荷物を預ける"],["f","ราเมงที่สถานีเกียวโต","Ramen at Kyoto Station","京都駅でラーメン"],["b","บัส 205 ไปคินคะคุจิ","Bus 205 to Kinkaku-ji","205系統で金閣寺へ"],["s","คินคะคุจิ วัดทอง","Kinkaku-ji","金閣寺"],["r","ว่าง หรือแวะ Ryoan-ji","Free, or Ryoan-ji","自由時間・龍安寺"],["b","บัสกลับสถานีเกียวโต","Bus back to the station","バスで京都駅へ"],["h","เช็กอิน","Check in","チェックイン"],["r","พักผ่อน","Rest","休憩"],["f","ทงคัตสึ Katsukura","Katsukura tonkatsu","かつくら"],["t","รถไฟไป Inari","Train to Inari","稲荷駅へ"],["s","ฟูชิมิอินาริ","Fushimi Inari","伏見稲荷大社"],["t","กลับสถานีเกียวโต","Back to Kyoto Station","京都駅へ戻る"],["f","อุด้งมื้อเช้า","Udon breakfast","朝うどん"],["t","รถไฟไปอาราชิยามะ","Train to Arashiyama","嵐山へ"],["s","ป่าไผ่ และเทนริวจิ","Bamboo grove, Tenryu-ji","竹林と天龍寺"],["f","โซบะริมแม่น้ำ","Riverside soba","川沿いのそば"],["t","กลับสถานีเกียวโต","Back to Kyoto Station","京都駅へ戻る"],["t","รถไฟไปอุจิ","Train to Uji","宇治へ"],["s","วัดเบียวโดอิน","Byodo-in","平等院"],["s","ศาลเจ้าอุจิงามิ และถนนมัทฉะ","Ujigami Shrine, matcha street","宇治上神社と抹茶通り"],["t","กลับสถานีเกียวโต","Back to Kyoto Station","京都駅へ戻る"],["r","ว่าง หรือแวะตลาดนิชิกิ","Free, or Nishiki Market","自由時間・錦市場"],["f","เกี๊ยวซ่า Motoi","Motoi Gyoza","Motoi餃子"],["r","กลับที่พัก","Back to hotel","ホテルへ"],["f","กาแฟมื้อเช้า OGAWA","OGAWA coffee","小川珈琲"],["b","บัส EX100 ไปเฮอัน","Bus EX100 to Heian","EX100で平安神宮へ"],["s","ศาลเจ้าเฮอัน","Heian Shrine","平安神宮"],["w","เส้นทางนักปราชญ์","Philosopher's Path","哲学の道"],["f","ยุโดฟุ นันเซนจิ","Yudofu at Nanzen-ji","南禅寺の湯豆腐"],["s","กิงคะคุจิ วัดเงิน","Ginkaku-ji","銀閣寺"],["w","เดินย่านฮิงาชิยามะ","Walk Higashiyama","東山散策"],["s","คิโยมิสึเดระ","Kiyomizu-dera","清水寺"],["r","ว่าง ชิมของว่าง","Free, snacks","自由時間"],["b","บัสไปกิอง","Bus to Gion","バスで祇園へ"],["w","กิอง และแม่น้ำคาโมะ","Gion and Kamo River","祇園と鴨川"],["f","อิซากายะส่งท้าย","Farewell izakaya","居酒屋"],["h","จัดกระเป๋า","Pack up","荷造り"],["r","ตื่น เก็บกระเป๋า","Wake and pack","起床・荷造り"],["h","เช็กเอาท์","Check out","チェックアウト"],["t","JR ไปโอซาก้า","JR to Osaka","JRで大阪へ"],["t","Metro ไป Namba","Metro to Namba","地下鉄で難波へ"],["h","ฝากกระเป๋าที่ APA","Drop bags at APA","APAに荷物を預ける"],["t","รถไฟไปโกเบ","Train to Kobe","神戸へ"],["f","เนื้อโกเบ","Kobe beef lunch","神戸牛ランチ"],["w","Kitano และ Harborland","Kitano and Harborland","北野とハーバーランド"],["r","ว่าง คาเฟ่ริมท่าเรือ","Free, harbor cafe","自由時間"],["t","กลับ Namba","Back to Namba","難波へ"],["h","เช็กอิน APA","Check in at APA","APAチェックイン"],["f","คุชิคัตสึ Daruma","Daruma kushikatsu","串カツだるま"],["f","มื้อเช้า Komeda","Komeda breakfast","コメダ珈琲"],["t","รถไฟไป USJ","Train to USJ","USJへ"],["s","เต็มวันที่ USJ","All day at USJ","USJで一日"],["f","มื้อเที่ยงในสวนสนุก","Lunch in the park","パークでランチ"],["f","Rainforest Cafe","Rainforest Cafe","Rainforest Cafe"],["t","กลับ Namba","Back to Namba","難波へ"],["f","ตื่นเช้า","Early start","早起き・朝食"],["k","ซื้อตั๋วโคยะซัง","Buy Koyasan ticket","高野山きっぷを買う"],["t","รถไฟ Koya","Limited Express Koya","特急こうや"],["c","กระเช้า และรถเมล์","Cable car and bus","ケーブルとバス"],["s","โอคุโนอิน","Okunoin","奥之院"],["f","อาหารวัด Shojin","Temple lunch","精進料理"],["s","Danjo Garan และ Kongobuji","Danjo Garan, Kongobuji","壇上伽藍と金剛峯寺"],["r","ว่าง ซื้อของฝาก","Free, souvenirs","自由時間・お土産"],["c","กระเช้าลงเขา","Cable car down","下山"],["t","รถไฟกลับ Namba","Train to Namba","難波へ"],["f","มื้อเย็น แล้วแต่แรง","Dinner, open","夕食（自由）"],["f","ตื่น มื้อเช้า","Wake and breakfast","起床・朝食"],["t","Midosuji ไป Minoh","Midosuji to Minoh","御堂筋線で箕面へ"],["b","บัสไป Katsuoji","Bus to Katsuoji","バスで勝尾寺へ"],["s","วัดดารุมะ Katsuoji","Katsuoji daruma temple","勝尾寺"],["b","บัสกลับ Minoh","Bus back to Minoh","バスで箕面へ"],["f","Ringer Hut","Ringer Hut","リンガーハット"],["t","แยกทีม ไปปราสาท","Split, to the castle","大阪城へ"],["t","ไป Tennoji","To Tennoji","天王寺へ"],["s","ปราสาทโอซาก้า","Osaka Castle","大阪城"],["s","Abeno Harukas","Abeno Harukas","あべのハルカス"],["r","ว่าง หรือ Shitennoji","Free, or Shitennoji","自由時間・四天王寺"],["t","JR ไปอุเมดะ","JR to Umeda","JRで梅田へ"],["t","Midosuji ไปอุเมดะ","Midosuji to Umeda","御堂筋線で梅田へ"],["r","เดินเล่นอุเมดะ","Stroll Umeda","梅田散策"],["s","ชมพระอาทิตย์ตก Umeda Sky","Sunset at Umeda Sky","梅田スカイの夕日"],["f","มื้อเย็น HEP FIVE","Dinner at HEP FIVE","HEP FIVEで夕食"],["t","กลับ Namba","Back to Namba","難波へ"],["f","มื้อเช้า","Breakfast","朝食"],["t","Kintetsu ไปนารา","Kintetsu to Nara","近鉄で奈良へ"],["s","Kasuga Taisha และกวาง","Kasuga Taisha and deer","春日大社と鹿"],["f","ข้าวหม้อดิน","Kamameshi lunch","釜めし"],["t","กลับ Namba","Back to Namba","難波へ"],["t","ไป Osakako","To Osakako","大阪港へ"],["s","Kaiyukan","Kaiyukan Aquarium","海遊館"],["s","ชิงช้าสวรรค์เทมโปซาน","Tempozan Ferris wheel","天保山大観覧車"],["t","กลับ Namba","Back to Namba","難波へ"],["r","ว่าง ช้อปเบาๆ","Free, shopping","自由時間"],["f","ยากินิกุส่งท้าย","Farewell yakiniku","焼肉"],["h","จัดกระเป๋า","Pack up","荷造り"],["h","จัดกระเป๋าให้เรียบร้อย","Finish packing","荷造り"],["f","ตลาด Kuromon","Kuromon Market","黒門市場"],["g","ช้อปรอบเก็บตก","Last shopping","買い物"],["h","เช็กเอาท์","Check out","チェックアウト"],["s","ศาลเจ้านัมบะยาซากะ","Namba Yasaka Shrine","難波八阪神社"],["r","ว่าง 6 ชม.","Free for 6 hours","自由時間（6時間）"],["g","รับกระเป๋า","Collect bags","荷物を受け取る"],["t","Rapi:t ไป KIX","Rapi:t to KIX","ラピートで関空へ"],["p","เช็กอินที่ KIX","Airport check-in","搭乗手続き"],["r","รอขึ้นเครื่อง","Wait to board","搭乗待ち"],["p","บินกลับกรุงเทพฯ","Fly home","帰国便"]]</script>
 <script id="ui-js">
+/* Day 5C: Shin-Hotaka overnight. Data is [th,en,ja]. */
+var SH={
+ head:['ชินโฮตากะ ค้าง 1 คืน','Shin-Hotaka, one night','新穂高 1泊2日'],
+ lead:['ภูเขาหิมะ กระเช้า ออนเซ็น','Snow peaks, ropeway, onsen','雪山・ロープウェイ・温泉'],
+ d1:['พุธ 3 มี.ค. · ขาไป','Wed 3 Mar · going','3/3(水)・行き'],
+ d2:['พฤหัส 4 มี.ค. · ขากลับ','Thu 4 Mar · coming back','3/4(木)・帰り'],
+ rows:[[
+  ['07:40','h',['ออกจาก APA ไปสถานี Osaka','Leave APA for Osaka Station','APAから大阪駅へ'],['ฝากกระเป๋าใบใหญ่ไว้ที่โรงแรม เอาไปแค่เป้ค้าง 1 คืน','Leave big bags at the hotel and take a one-night backpack.','大きい荷物はホテルに置き、1泊分のリュックで。']],
+  ['08:02','t',['รถไฟ Hida ตรง','Direct Limited Express Hida','特急ひだ(直通)'],['ไม่ต้องเปลี่ยนขบวน มีเที่ยวตรงวันละรอบ จองที่นั่งล่วงหน้า','No transfer. Only one direct train a day, so reserve a seat.','乗り換えなし。直通は1日1本なので指定席を予約。']],
+  ['12:14','f',['ถึงทาคายามะ กินข้าว','Takayama and lunch','高山で昼食'],['ร้านแถวสถานี ลองเนื้อฮิดะ','Eat near the station and try Hida beef.','駅周辺で飛騨牛を。']],
+  ['13:40','b',['บัส Nohi ไปชินโฮตากะ','Nohi bus to Shin-Hotaka','濃飛バスで新穂高へ'],['ราว 1.5 ชม. หิมะหนักบัสอาจช้า','About 1.5 hours. Heavy snow can delay it.','約1時間半。大雪だと遅れることがあります。']],
+  ['15:15','h',['เช็กอินเรียวกัง','Check in at the ryokan','旅館にチェックイン'],['เลือกที่พักบนเส้นบัส แถว Shin-Hotaka หรือ Shin-Hirayu มีมื้อเย็นและมื้อเช้า','Pick a stay on the bus line (Shin-Hotaka or Shin-Hirayu) with dinner and breakfast.','バス路線沿い(新穂高・新平湯)で2食付きの宿を。']],
+  ['17:00','r',['แช่ออนเซ็น และมื้อเย็น','Onsen and dinner','温泉と夕食'],['บ่อกลางแจ้งท่ามกลางหิมะ พักยาวได้เลย','Open-air baths in the snow. Nothing else planned.','雪見露天風呂。あとはゆっくり。']]
+ ],[
+  ['09:00','c',['กระเช้าชินโฮตากะ','Shin-Hotaka Ropeway','新穂高ロープウェイ'],['ขึ้นถึง 2,156 ม. ไป-กลับ ¥3,800 ลมแรงอาจหยุดวิ่ง เช็กประกาศตอนเช้า','Up to 2,156 m, ¥3,800 round trip. Strong wind can stop it, so check that morning.','標高2,156m、往復¥3,800。強風で運休あり、当日朝に確認。']],
+  ['11:55','b',['บัสกลับทาคายามะ','Bus back to Takayama','バスで高山へ'],['ถึงราว 13:31','Arrives about 13:31.','13:31頃着。']],
+  ['13:40','w',['เดินเมืองเก่าทาคายามะ','Takayama old town','高山の古い町並'],['ราว 1 ชั่วโมงครึ่ง ฝากเป้ที่ล็อกเกอร์สถานี','About 1.5 hours. Use a station locker for backpacks.','約1時間半。荷物は駅のロッカーへ。']],
+  ['~15:30','t',['รถไฟ Hida ตรงกลับโอซาก้า','Direct Hida back to Osaka','特急ひだで大阪へ'],['เวลาประมาณ ต้องเช็กตอนจอง','Approximate time; confirm when booking.','時刻は目安。予約時に確認。']],
+  ['~19:50','h',['ถึงโอซาก้า กลับ APA','Arrive Osaka, back to APA','大阪着・APAへ'],['มื้อเย็นแถว Namba ตามแรง','Dinner around Namba if you feel like it.','夕食は難波周辺で気軽に。']]
+ ]],
+ info:[
+  [['จองอะไร เมื่อไหร่','What to book, and when','予約するもの'],[['เรียวกัง: จองได้เลยตอนนี้','Ryokan: book now.','旅館:今すぐ予約。'],['รถไฟขาไป: เปิดจอง 3 ก.พ. 10:00 น. (เวลาญี่ปุ่น)','Train out: opens 3 Feb, 10:00 Japan time.','行きの特急:2/3 10:00(日本時間)発売。'],['รถไฟขากลับ: เปิดจอง 4 ก.พ. 10:00 น.','Train back: opens 4 Feb, 10:00.','帰りの特急:2/4 10:00発売。'],['ตั๋วรวมบัส 2 วัน + กระเช้า ¥7,700 ซื้อที่สถานีบัสทาคายามะ','2-day bus + ropeway ticket ¥7,700, sold at Takayama Bus Center.','バス2日+ロープウェイ券¥7,700は高山濃飛バスセンターで。']]],
+  [['ค่าใช้จ่ายต่อคน (ประมาณ)','Cost per person (estimate)','1人あたりの目安'],[['รถไฟไป-กลับ ~¥17,000–19,000','Train round trip ~¥17,000–19,000','特急往復 約¥17,000〜19,000'],['บัส + กระเช้า ¥7,700','Bus + ropeway ¥7,700','バス+ロープウェイ ¥7,700'],['เรียวกังรวม 2 มื้อ ~¥18,000–30,000','Ryokan with 2 meals ~¥18,000–30,000','旅館2食付き 約¥18,000〜30,000']]],
+  [['ต้องรู้ก่อนไป','Before you go','注意点'],[['หนาวราว −3 ถึง −7°C ใส่รองเท้ากันลื่น เสื้อกันลม หมวก ถุงมือ','About −3 to −7°C: non-slip shoes, windproof jacket, hat, gloves.','−3〜−7℃。滑りにくい靴、防風上着、帽子、手袋。'],['ค่าห้อง APA คืน 3 มี.ค. จะเสียเปล่าถ้ายกเลิกไม่ได้','The APA night of 3 Mar is wasted if non-refundable.','返金不可ならAPAの3/3泊分は無駄になります。'],['ใช้แทน USJ/โคยะซัง และ Katsuoji/ปราสาท ใครไม่ไปใช้แผนเดิมได้','Replaces USJ/Koyasan and Katsuoji/castle. Anyone staying behind can follow the original plan.','USJ・高野山と勝尾寺・大阪城の代わりです。残る人は元の予定で。'],['เวลารถเป็นตารางปัจจุบัน ยังไม่ยืนยันสำหรับ มี.ค. 2027','Times are from current timetables, not yet confirmed for March 2027.','時刻は現行ダイヤ。2027年3月分は未確定。']]],
+  [['ถ้าอยากเช่ารถ','If you want to rent a car','レンタカーの場合'],[['ไม่แนะนำ ถนนหิมะและน้ำแข็ง','Not recommended: snow and ice on the roads.','雪と凍結があるためおすすめしません。'],['ถ้าเช่า ให้เช่าแถวสถานีทาคายามะ ขอ 4WD ยางหิมะ','If you do, rent near Takayama Station: 4WD with snow tyres.','借りるなら高山駅周辺で、4WD・スタッドレス。'],['ต้องใช้ใบขับขี่สากลแบบ 1 ปี (เจนีวา 1949) แบบ 3 ปีใช้ไม่ได้','Thai drivers need the 1-year 1949 Geneva permit; the 3-year one is not valid.','タイの免許は1949年ジュネーブ条約の国際免許(1年)が必要。']]]
+ ],
+ links:[['https://shinhotaka-ropeway.jp/en/price/',['ค่ากระเช้า (ทางการ)','Ropeway fares (official)','ロープウェイ料金(公式)']],['https://www.nouhibus.co.jp/route_bus/shinhotaka-line-en/',['ตารางบัส Nohi','Nohi bus timetable','濃飛バス時刻表']],['https://locally.matcha-jp.com/en/27889',['รถไฟ Hida ตรง','Direct Hida train','特急ひだ直通']]]
+};
 (function(){
   var $=function(s,r){return (r||document).querySelector(s);};
   var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
@@ -1173,9 +1224,9 @@ button,.fold>.section-head,details>summary,.cl-card li{touch-action:manipulation
   function icon(k,cls){return '<svg class="'+(cls||'i')+'" viewBox="0 0 24 24" aria-hidden="true"><path d="'+P[k]+'"/></svg>';}
   var T=JSON.parse($('#ui-titles').textContent);
   var L={
-    th:{left:function(n){return 'อีก '+n+' วันเดินทาง';},now:function(n){return 'วันที่ '+n+' ของทริป';},done:'จบทริปแล้ว',plan:'แผน',day:'วันที่',a:'ทีม A',b:'ทีม B',usj:'ไป USJ',no:'ไป Koyasan',per:'ต่อคน',all:'รวม 4 คน',more:'ตารางละเอียด',cats:['ตั๋วเครื่องบิน','ที่พัก','อาหาร','ค่าเข้า','เดินทาง','WiFi','งบกลาง'],month:['ก.พ.','มี.ค.']},
-    en:{left:function(n){return n+' days to go';},now:function(n){return 'Trip day '+n;},done:'Trip finished',plan:'Plan',day:'Day',a:'Team A',b:'Team B',usj:'With USJ',no:'With Koyasan',per:'per person',all:'4 people',more:'Full tables',cats:['Flights','Stay','Food','Admission','Transport','WiFi','Shared fund'],month:['Feb','Mar']},
-    ja:{left:function(n){return '出発まであと'+n+'日';},now:function(n){return '旅行'+n+'日目';},done:'旅行は終了しました',plan:'予定',day:'Day',a:'Aチーム',b:'Bチーム',usj:'USJあり',no:'高野山',per:'1人あたり',all:'4人合計',more:'詳しい表',cats:['航空券','宿泊','食事','入場料','交通','WiFi','共通費'],month:['2月','3月']}
+    th:{left:function(n){return 'อีก '+n+' วันเดินทาง';},now:function(n){return 'วันที่ '+n+' ของทริป';},done:'จบทริปแล้ว',plan:'แผน',day:'วันที่',a:'ทีม A',b:'ทีม B',usj:'USJ',no:'Koyasan',sh:'Shin-Hotaka',orig:'แผนเดิม',est:'ประมาณการ',src:'ที่มา',per:'ต่อคน',all:'รวม 4 คน',more:'ตารางละเอียด',cats:['ตั๋วเครื่องบิน','ที่พัก','อาหาร','ค่าเข้า','เดินทาง','WiFi','งบกลาง'],month:['ก.พ.','มี.ค.']},
+    en:{left:function(n){return n+' days to go';},now:function(n){return 'Trip day '+n;},done:'Trip finished',plan:'Plan',day:'Day',a:'Team A',b:'Team B',usj:'USJ',no:'Koyasan',sh:'Shin-Hotaka',orig:'Original',est:'estimate',src:'Sources',per:'per person',all:'4 people',more:'Full tables',cats:['Flights','Stay','Food','Admission','Transport','WiFi','Shared fund'],month:['Feb','Mar']},
+    ja:{left:function(n){return '出発まであと'+n+'日';},now:function(n){return '旅行'+n+'日目';},done:'旅行は終了しました',plan:'予定',day:'Day',a:'Aチーム',b:'Bチーム',usj:'USJ',no:'高野山',sh:'新穂高',orig:'元の予定',est:'概算',src:'出典',per:'1人あたり',all:'4人合計',more:'詳しい表',cats:['航空券','宿泊','食事','入場料','交通','WiFi','共通費'],month:['2月','3月']}
   };
   function lang(){return L[document.documentElement.lang]?document.documentElement.lang:'th';}
   var IDX={th:1,en:2,ja:3};
@@ -1202,11 +1253,43 @@ button,.fold>.section-head,details>summary,.cl-card li{touch-action:manipulation
     var c=$('details.day-card',d); c.open=true;
     $$('details.stop',d).forEach(function(s,n){s.style.setProperty('--n',Math.min(n,12));});
   });
-  var seg=el('div','seg'); seg.innerHTML='<button type="button">USJ</button><button type="button">Koyasan</button>';
+  var five=0, seg=el('div','seg'); seg.innerHTML='<button type="button">USJ</button><button type="button">Koyasan</button><button type="button">Shin-Hotaka</button>';
+  var seg6=el('div','seg','<button type="button"></button><button type="button">Shin-Hotaka</button>');
+  var shin=[0,1].map(buildShin);
+  try{five=+localStorage.getItem('jt2027-five')||0;}catch(e){}
+  if(five<0||five>2) five=0;
+  function pick(n){five=n; try{localStorage.setItem('jt2027-five',n);}catch(e){} budget(n); show(cur);}
+  function buildShin(d){
+    var box=el('div','day shin'); box.style.setProperty('--c','var(--osaka)');
+    box.appendChild(el('div','peak','<svg viewBox="0 0 360 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path class="far" d="M0 120L70 52l34 30 56-62 58 66 40-34 102 68z"/><path class="near" d="M0 120L96 70l48 30 72-54 40 40 30-16 74 50z"/><path class="cable" d="M8 112L214 30"/><g class="car"><path d="M0 -6v6"/><rect x="-9" y="0" width="18" height="15" rx="4"/></g></svg><div class="pt"><strong></strong><span></span></div>'));
+    box.appendChild(el('div','pday'));
+    SH.rows[d].forEach(function(r,n){
+      var x=el('details','stop'); x.style.setProperty('--n',n);
+      x.innerHTML='<summary><span class="time">'+r[0]+'</span><span class="ic">'+icon(r[1])+'</span><span class="st"></span>'+icon('chev','chev i')+'</summary><div class="more"><div class="desc"></div></div>';
+      box.appendChild(x);
+    });
+    SH.info.forEach(function(c){
+      box.appendChild(el('details','info','<summary><span></span>'+icon('chev','chev i')+'</summary><ul>'+c[1].map(function(){return '<li></li>';}).join('')+'</ul>'));
+    });
+    box.appendChild(el('p','srcs','<span></span> '+SH.links.map(function(k){return '<a href="'+k[0]+'" target="_blank" rel="noopener"></a>';}).join('')));
+    return box;
+  }
+  function paintShin(){
+    var k=IDX[lang()]-1, l=L[lang()];
+    shin.forEach(function(box,d){
+      $('.pt strong',box).textContent=SH.head[k]; $('.pt span',box).textContent=SH.lead[k];
+      $('.pday',box).textContent=SH[d?'d2':'d1'][k];
+      $$('details.stop',box).forEach(function(x,n){var r=SH.rows[d][n]; $('.st',x).textContent=r[2][k]; $('.desc',x).textContent=r[3][k];});
+      $$('details.info',box).forEach(function(x,n){var c=SH.info[n]; $('summary span',x).textContent=c[0][k]; $$('li',x).forEach(function(li,m){li.textContent=c[1][m][k];});});
+      $('.srcs span',box).textContent=l.src;
+      $$('.srcs a',box).forEach(function(a,n){a.textContent=SH.links[n][1][k];});
+    });
+    $('button',seg6).textContent=l.orig;
+  }
   days[4].parentNode.insertBefore(seg,days[4]);
   var route=el('div','route'); route.appendChild(el('span','track'));
   var dates=[[27,0],[28,0],[1,1],[2,1],[3,1],[4,1],[5,1],[6,1]];
-  var cur=0, five=0;
+  var cur=0;
   var rb=keys.map(function(k,i){
     var b=el('button','', '<span class="dot">'+k+'</span><span class="dd"></span>'); b.type='button';
     b.style.setProperty('--c', i<3?'var(--kyoto)':'var(--osaka)');
@@ -1216,16 +1299,23 @@ button,.fold>.section-head,details>summary,.cl-card li{touch-action:manipulation
   function show(i,scroll){
     cur=i;
     var index=i<4?i:i===4?4+five:i+1;
-    days.forEach(function(d,n){d.classList.toggle('on',n===index);});
+    var alt=five===2&&(i===4||i===5);
+    days.forEach(function(d,n){d.classList.toggle('on',!alt&&n===index);});
+    shin.forEach(function(d,n){d.classList.toggle('on',alt&&i===4+n);});
+    seg6.hidden=i!==5;
+    $$('button',seg6).forEach(function(b,n){b.setAttribute('aria-pressed',n===(five===2?1:0));});
     rb.forEach(function(b,n){b.setAttribute('aria-pressed',n===i);});
     seg.hidden=i!==4;
     $$('button',seg).forEach(function(b,n){b.setAttribute('aria-pressed',n===five);});
     if(scroll){var y=route.getBoundingClientRect().top+scrollY-8; if(scrollY>y) scrollTo({top:y,behavior:'smooth'});}
   }
-  $$('button',seg).forEach(function(b,n){b.addEventListener('click',function(){five=n;show(4);budget(n);});});
+  $$('button',seg).forEach(function(b,n){b.addEventListener('click',function(){pick(n);});});
+  $$('button',seg6).forEach(function(b,n){b.addEventListener('click',function(){pick(n?2:0);});});
   /* keep Day 5B choice before the day it controls */
   osaka.insertBefore(seg,osaka.firstChild); kyoto.appendChild(seg);
+  kyoto.appendChild(seg6);
   $$('.day',osaka).forEach(function(d){kyoto.appendChild(d);});
+  shin.forEach(function(d){kyoto.appendChild(d);});
 
   /* hero, then plan right under it */
   var hero=$('#overview'), top=el('div','hero-top','<span class="countdown"></span>');
@@ -1233,9 +1323,9 @@ button,.fold>.section-head,details>summary,.cl-card li{touch-action:manipulation
   hero.parentNode.insertBefore(kyoto,hero.nextSibling);
 
   /* budget */
-  var B=[[72000,19860,40400,24080,11088,1960,10000],[72000,19860,39400,8720,13008,1960,10000]];
+  var B=[[72000,19860,40400,24080,11088,1960,10000],[72000,19860,39400,8720,13008,1960,10000],[72000,39060,34160,8480,25856,1960,10000]];
   var bsec=$('#budget'), money=el('div','money'), mode=0, shown=0;
-  money.innerHTML='<div class="seg"><button type="button"></button><button type="button"></button></div><div class="big">฿0</div><div class="sub"></div><div class="bars">'+B[0].map(function(){return '<div class="bar"><span></span><div><i></i></div><b></b></div>';}).join('')+'</div>';
+  money.innerHTML='<div class="seg"><button type="button"></button><button type="button"></button><button type="button"></button></div><div class="big">฿0</div><div class="sub"></div><div class="bars">'+B[0].map(function(){return '<div class="bar"><span></span><div><i></i></div><b></b></div>';}).join('')+'</div>';
   bsec.insertBefore(money,$('.section-head',bsec).nextSibling);
   var fmt=function(n){return '฿'+Math.round(n).toLocaleString('en-US');};
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches, seen=false, raf=0;
@@ -1246,12 +1336,12 @@ button,.fold>.section-head,details>summary,.cl-card li{touch-action:manipulation
   }
   function budget(m){
     mode=m; var l=L[lang()], v=B[m], total=v.reduce(function(a,b){return a+b;},0), max=Math.max.apply(0,v);
-    $$('.seg button',money).forEach(function(b,n){b.textContent=n?l.no:l.usj; b.setAttribute('aria-pressed',n===m);});
-    $('.sub',money).textContent=l.per+' · '+l.all+' '+fmt(total);
+    $$('.seg button',money).forEach(function(b,n){b.textContent=[l.usj,l.no,l.sh][n]; b.setAttribute('aria-pressed',n===m);});
+    $('.sub',money).textContent=l.per+' · '+l.all+' '+fmt(total)+(m===2?' · '+l.est:'');
     $$('.bar',money).forEach(function(r,n){$('span',r).textContent=l.cats[n]; $('b',r).textContent=fmt(v[n]/4); $('i',r).style.setProperty('--w',seen?Math.max(.02,v[n]/max):0);});
     if(seen) count(total/4);
   }
-  $$('.seg button',money).forEach(function(b,n){b.addEventListener('click',function(){five=n;budget(n);show(cur);});});
+  $$('.seg button',money).forEach(function(b,n){b.addEventListener('click',function(){pick(n);});});
   new IntersectionObserver(function(es,o){if(es[0].isIntersecting){seen=true;o.disconnect();budget(mode);}},{threshold:.2}).observe(money);
 
   /* detail tables behind one row */
@@ -1313,8 +1403,9 @@ button,.fold>.section-head,details>summary,.cl-card li{touch-action:manipulation
     $('span',tabs[0]).textContent=l.plan;
     ['c1','c3','c7'].forEach(function(k,n){var src=$('.nav-inner a[data-i="'+k+'"]'); $('span',tabs[n+1]).textContent=src?src.textContent:'';});
     $('h2',full).textContent=l.more;
-    budget(mode); clean();
+    paintShin(); budget(mode); clean();
   }
+  mode=five;
   new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   show(trip>=0?trip:0); paint();
 
