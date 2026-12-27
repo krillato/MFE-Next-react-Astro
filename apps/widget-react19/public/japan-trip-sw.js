@@ -1,8 +1,8 @@
 /* Offline support for the Japan trip page only.
    Scope = the page URL itself, so it never touches the rest of the site. */
-const VER = 'japan-trip-v1';
+const VER = 'japan-trip-v2';
 const PAGE = new URL(self.registration.scope).pathname;          // e.g. /japan-trip-2027.html
-const SIBLINGS = ['japan-trip-manifest.webmanifest', 'japan-trip-icon.svg'].map(f => new URL(f, self.registration.scope).pathname);
+const SIBLINGS = ['japan-trip-manifest.webmanifest', 'japan-trip-icon.svg', 'japan-trip-touch.png'].map(f => new URL(f, self.registration.scope).pathname);
 
 self.addEventListener('install', e => {
   e.waitUntil(

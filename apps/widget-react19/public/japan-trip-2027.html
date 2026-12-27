@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>เกียวโต × โอซาก้า 2027</title>
 <meta name="description" content="Kyoto × Osaka trip plan · 27 Feb – 6 Mar 2027 (TH / EN / 日本語, works offline)">
 <meta name="theme-color" content="#F1EEE6">
@@ -276,6 +276,139 @@
 </style>
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Japan 2027">
+<link rel="apple-touch-icon" href="japan-trip-touch.png">
+<style id="ui-css">
+:root{--bg:#F5F6F4;--paper:#FFFFFF;--paper-2:#EEF0ED;--ink:#1E232B;--ink-soft:#596170;--line:rgba(30,35,43,.10);--kyoto:#2D4F86;--kyoto-soft:#E5ECF6;--osaka:#AD3F63;--osaka-soft:#F7E6EB;--gold:#8A6420;--gold-soft:#F4EEDF;--violet:#596170;--violet-soft:#EEF0ED;--shadow:0 1px 2px rgba(30,35,43,.06);--ease:cubic-bezier(.2,.7,.2,1);}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171C;--paper:#1C2027;--paper-2:#252A33;--ink:#EBEDF0;--ink-soft:#A8B0BC;--line:rgba(235,237,240,.10);--kyoto:#93B4EA;--kyoto-soft:#222E42;--osaka:#EC9DB3;--osaka-soft:#3A2530;--gold:#DDBB74;--gold-soft:#302A1C;--violet:#A8B0BC;--violet-soft:#252A33;--shadow:none;}}
+:root[data-theme="dark"]{--bg:#14171C;--paper:#1C2027;--paper-2:#252A33;--ink:#EBEDF0;--ink-soft:#A8B0BC;--line:rgba(235,237,240,.10);--kyoto:#93B4EA;--kyoto-soft:#222E42;--osaka:#EC9DB3;--osaka-soft:#3A2530;--gold:#DDBB74;--gold-soft:#302A1C;--shadow:none;}
+body{font-size:16px;line-height:1.6;}
+.wrap{max-width:720px;padding:0 16px calc(104px + env(safe-area-inset-bottom));}
+h1,h2,h3,.day-summary-text .dtitle,.pick-card .name,html h1,html h2{font-family:"IBM Plex Sans Thai","Noto Sans JP",system-ui,sans-serif;font-weight:600;}
+.section-lede,.subtitle,.eyebrow,.section-head .num,.stat-row,#osaka-leg .callout,.leg-header,.disc-card .emoji{display:none;}
+.section{padding-top:32px;scroll-margin-top:12px;}
+.section-head h2{font-size:1.2rem;}
+details{border-color:var(--line);border-radius:16px;box-shadow:var(--shadow);}
+.cost,.walk{font-size:.75rem;border-radius:6px;}
+.pray::before,.plan-row .desc .note::before{content:none;}
+:focus-visible{outline:2px solid var(--kyoto);outline-offset:2px;}
+
+/* bottom bar */
+nav{position:fixed;top:auto;bottom:0;left:0;right:0;background:var(--paper);border-top:1px solid var(--line);border-bottom:0;padding-bottom:env(safe-area-inset-bottom);}
+.nav-row{max-width:720px;padding:0;}
+.nav-row .nav-inner{padding:6px 8px;gap:0;overflow:visible;}
+.nav-inner a{display:none;}
+.nav-inner a.tab{display:flex;flex:1 1 0;min-width:0;min-height:52px;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:12px;font-size:.75rem;font-weight:500;color:var(--ink-soft);padding:4px;}
+.nav-inner a.tab svg{width:20px;height:20px;}
+.nav-inner a.tab[aria-current]{color:var(--ink);background:var(--paper-2);}
+.i{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+
+/* hero */
+.hero{padding:16px 0 0;}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;}
+.countdown{font-size:.9rem;color:var(--ink-soft);font-variant-numeric:tabular-nums;}
+.lang button{min-height:40px;min-width:44px;font-weight:500;}
+h1.title{font-size:clamp(2rem,9vw,2.75rem);margin-top:16px;line-height:1.2;}
+h1.title em{color:var(--ink-soft);font-weight:400;}
+.route{position:relative;display:grid;grid-template-columns:repeat(8,1fr);margin:24px -4px 0;}
+.route .track{position:absolute;left:6.25%;right:6.25%;top:21px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--kyoto) 0 40%,var(--osaka) 40%);transform-origin:left;animation:draw .8s var(--ease) both;}
+.route button{position:relative;border:0;background:none;padding:0;min-height:68px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink-soft);font:inherit;font-size:.75rem;cursor:pointer;font-variant-numeric:tabular-nums;}
+.route .dot{width:30px;height:30px;margin-top:8px;border-radius:50%;background:var(--paper);border:3px solid var(--c);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:600;color:var(--ink);transition:background-color .2s var(--ease),transform .2s var(--ease);}
+.route button[aria-pressed="true"] .dot{background:var(--c);color:var(--paper);transform:scale(1.15);}
+.route button[aria-pressed="true"]{color:var(--ink);font-weight:600;}
+
+/* one day at a time */
+.day{display:none;margin:0;}
+.day.on{display:block;}
+#kyoto-leg,#osaka-leg{padding-top:8px;scroll-margin-top:0;}
+#kyoto-leg>.section-head{display:none;}
+.seg{display:flex;gap:4px;background:var(--paper-2);border-radius:12px;padding:4px;margin:0 0 12px;}
+.seg button{flex:1;min-height:40px;border:0;border-radius:8px;background:none;color:var(--ink-soft);font:inherit;font-size:.875rem;font-weight:500;cursor:pointer;transition:background-color .2s var(--ease);}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:var(--shadow);}
+.seg[hidden]{display:none;}
+details.day-card{background:none;border:0;box-shadow:none;overflow:visible;}
+details.day-card>summary{padding:8px 0 16px;pointer-events:none;}
+details.day-card>summary .chev,details.day-card>summary .day-dot{display:none;}
+details.day-card>.details-body{padding:0;}
+.day-summary-text .dtitle{font-size:1.05rem;line-height:1.5;}
+.day-summary-text .ddate{font-family:inherit;font-size:.875rem;}
+
+/* stops */
+details.stop{margin:0;border:0;border-radius:12px;box-shadow:none;background:none;overflow:visible;position:relative;}
+details.stop>summary{display:grid;grid-template-columns:52px 32px 1fr 16px;align-items:center;gap:8px;min-height:52px;padding:6px 8px 6px 0;border-radius:12px;}
+details.stop .time{font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:var(--ink-soft);line-height:1.35;text-align:right;font-variant-numeric:tabular-nums;}
+.ic{width:32px;height:32px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--c);position:relative;z-index:1;}
+details.stop::before{content:"";position:absolute;left:75px;top:0;bottom:0;width:2px;background:var(--c);opacity:.25;}
+details.stop:first-of-type::before{top:26px;}
+.details-body details.stop:last-of-type::before{bottom:auto;height:26px;}
+.st{font-weight:500;font-size:.95rem;line-height:1.45;}
+.team{display:inline-block;font-size:.7rem;font-weight:600;border-radius:6px;padding:0 6px;margin-right:6px;background:var(--paper-2);color:var(--ink-soft);}
+details.stop>summary .chev{width:14px;height:14px;margin:0;}
+details.stop[open]{background:var(--paper);box-shadow:var(--shadow);}
+details.stop[open]::before{opacity:0;}
+details.stop.free .st{color:var(--ink-soft);font-weight:400;}
+details.stop.free .ic{border-style:dashed;background:var(--bg);color:var(--ink-soft);}
+.stop.now>summary{background:var(--kyoto-soft);}
+.more{padding:0 16px 12px 100px;animation:rise .25s var(--ease);}
+.more .plan-row{display:block;border:0;padding:0;margin:0;background:none;}
+.plan-row.open .desc{font-style:normal;}
+.more .desc{font-size:.9rem;color:var(--ink-soft);}
+.more .desc .note{color:var(--gold);font-size:.82rem;}
+.stay-line{border-color:var(--line);font-size:.875rem;}
+.day-total,.walk-total{font-family:inherit;font-size:.82rem;}
+.day.on .stop{animation:rise .35s var(--ease) both;animation-delay:calc(var(--n) * 30ms);}
+
+/* budget */
+#budget .budget-grid{display:none;}
+.money{background:var(--paper);border-radius:20px;padding:20px;box-shadow:var(--shadow);margin-top:12px;}
+.money .big{font-size:2.5rem;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums;}
+.money .sub{color:var(--ink-soft);font-size:.9rem;}
+.money .seg{margin-bottom:16px;}
+.bar{display:grid;grid-template-columns:minmax(96px,1fr) 2fr 72px;gap:8px;align-items:center;font-size:.85rem;min-height:32px;}
+.bar i{display:block;height:8px;border-radius:8px;background:var(--kyoto);transform-origin:left;transform:scaleX(var(--w));transition:transform .5s var(--ease);}
+.bar b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums;}
+.bars{margin-top:16px;}
+
+/* folded sections */
+.fold>.section-head{cursor:pointer;min-height:52px;align-items:center;background:var(--paper);border-radius:14px;padding:0 16px;box-shadow:var(--shadow);margin:0;}
+.fold>.section-head h2{font-size:1rem;flex:1;}
+.fold>.section-head .chev{width:16px;height:16px;fill:none;stroke:var(--ink-soft);stroke-width:2;transition:transform .2s var(--ease);}
+.fold.open>.section-head .chev{transform:rotate(90deg);}
+.fold>:not(.section-head){display:none;}
+.fold.open>:not(.section-head){display:revert;animation:rise .25s var(--ease);}
+.fold.open>.cl-grid,.fold.open>.tip-grid{display:grid;margin-top:12px;}
+.fold.open>.callout,.fold.open>.exp-wrap{display:block;margin-top:12px;}
+.section.fold{padding-top:12px;}
+.money+.fold{margin-top:12px;padding-top:0;}
+.cl-card li{cursor:pointer;min-height:32px;transition:color .2s var(--ease);}
+.cl-card li[aria-checked="true"]{color:var(--ink-soft);text-decoration:line-through;}
+.cl-card li[aria-checked="true"]::before{background:var(--good);}
+
+@keyframes rise{from{opacity:0;transform:translateY(6px);}}
+@keyframes draw{from{transform:scaleX(0);}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;}html{scroll-behavior:auto;}}
+
+/* tablet and iPad */
+button,.fold>.section-head,details>summary,.cl-card li{touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+@media (min-width:700px){
+  .wrap,.nav-row{max-width:760px;}
+  body{font-size:17px;}
+  .route .dot{width:36px;height:36px;font-size:.9rem;}
+  .route .track{top:24px;}
+}
+@media (min-width:1000px){
+  .wrap{max-width:1080px;display:grid;grid-template-columns:400px minmax(0,1fr);column-gap:40px;align-items:start;}
+  .wrap>*{grid-column:1/-1;}
+  .wrap>#overview{grid-column:1;position:sticky;top:8px;}
+  .wrap>#kyoto-leg{grid-column:2;}
+  .wrap>#osaka-leg{display:none;}
+  .wrap>section:not(#overview):not(#kyoto-leg),.wrap>footer,.wrap>.offline-status{max-width:760px;width:100%;justify-self:center;}
+  h1.title{font-size:2.25rem;}
+}
+
+.plan>.callout{display:none;}
+</style>
 </head>
 <body>
 
@@ -1010,6 +1143,185 @@
       .catch(function(){swState=''; status();});
     window.addEventListener('online',status);
     window.addEventListener('offline',status);
+  }
+})();
+</script>
+<script id="ui-titles" type="application/json">[["p","ไปสนามบินดอนเมือง","Head to Don Mueang","ドンムアン空港へ"],["p","ถึง KIX","Land at KIX","関西空港に到着"],["k","รับ WiFi และ ICOCA","Get WiFi and ICOCA","WiFiとICOCA"],["t","Haruka เข้าเกียวโต","Haruka to Kyoto","はるかで京都へ"],["h","ฝากกระเป๋าที่โรงแรม","Drop bags at hotel","ホテルに荷物を預ける"],["f","ราเมงที่สถานีเกียวโต","Ramen at Kyoto Station","京都駅でラーメン"],["b","บัส 205 ไปคินคะคุจิ","Bus 205 to Kinkaku-ji","205系統で金閣寺へ"],["s","คินคะคุจิ วัดทอง","Kinkaku-ji","金閣寺"],["r","ว่าง หรือแวะ Ryoan-ji","Free, or Ryoan-ji","自由時間・龍安寺"],["b","บัสกลับสถานีเกียวโต","Bus back to the station","バスで京都駅へ"],["h","เช็กอิน","Check in","チェックイン"],["r","พักผ่อน","Rest","休憩"],["f","ทงคัตสึ Katsukura","Katsukura tonkatsu","かつくら"],["t","รถไฟไป Inari","Train to Inari","稲荷駅へ"],["s","ฟูชิมิอินาริ","Fushimi Inari","伏見稲荷大社"],["t","กลับสถานีเกียวโต","Back to Kyoto Station","京都駅へ戻る"],["f","อุด้งมื้อเช้า","Udon breakfast","朝うどん"],["t","รถไฟไปอาราชิยามะ","Train to Arashiyama","嵐山へ"],["s","ป่าไผ่ และเทนริวจิ","Bamboo grove, Tenryu-ji","竹林と天龍寺"],["f","โซบะริมแม่น้ำ","Riverside soba","川沿いのそば"],["t","กลับสถานีเกียวโต","Back to Kyoto Station","京都駅へ戻る"],["t","รถไฟไปอุจิ","Train to Uji","宇治へ"],["s","วัดเบียวโดอิน","Byodo-in","平等院"],["s","ศาลเจ้าอุจิงามิ และถนนมัทฉะ","Ujigami Shrine, matcha street","宇治上神社と抹茶通り"],["t","กลับสถานีเกียวโต","Back to Kyoto Station","京都駅へ戻る"],["r","ว่าง หรือแวะตลาดนิชิกิ","Free, or Nishiki Market","自由時間・錦市場"],["f","เกี๊ยวซ่า Motoi","Motoi Gyoza","Motoi餃子"],["r","กลับที่พัก","Back to hotel","ホテルへ"],["f","กาแฟมื้อเช้า OGAWA","OGAWA coffee","小川珈琲"],["b","บัส EX100 ไปเฮอัน","Bus EX100 to Heian","EX100で平安神宮へ"],["s","ศาลเจ้าเฮอัน","Heian Shrine","平安神宮"],["w","เส้นทางนักปราชญ์","Philosopher's Path","哲学の道"],["f","ยุโดฟุ นันเซนจิ","Yudofu at Nanzen-ji","南禅寺の湯豆腐"],["s","กิงคะคุจิ วัดเงิน","Ginkaku-ji","銀閣寺"],["w","เดินย่านฮิงาชิยามะ","Walk Higashiyama","東山散策"],["s","คิโยมิสึเดระ","Kiyomizu-dera","清水寺"],["r","ว่าง ชิมของว่าง","Free, snacks","自由時間"],["b","บัสไปกิอง","Bus to Gion","バスで祇園へ"],["w","กิอง และแม่น้ำคาโมะ","Gion and Kamo River","祇園と鴨川"],["f","อิซากายะส่งท้าย","Farewell izakaya","居酒屋"],["h","จัดกระเป๋า","Pack up","荷造り"],["r","ตื่น เก็บกระเป๋า","Wake and pack","起床・荷造り"],["h","เช็กเอาท์","Check out","チェックアウト"],["t","JR ไปโอซาก้า","JR to Osaka","JRで大阪へ"],["t","Metro ไป Namba","Metro to Namba","地下鉄で難波へ"],["h","ฝากกระเป๋าที่ APA","Drop bags at APA","APAに荷物を預ける"],["t","รถไฟไปโกเบ","Train to Kobe","神戸へ"],["f","เนื้อโกเบ","Kobe beef lunch","神戸牛ランチ"],["w","Kitano และ Harborland","Kitano and Harborland","北野とハーバーランド"],["r","ว่าง คาเฟ่ริมท่าเรือ","Free, harbor cafe","自由時間"],["t","กลับ Namba","Back to Namba","難波へ"],["h","เช็กอิน APA","Check in at APA","APAチェックイン"],["f","คุชิคัตสึ Daruma","Daruma kushikatsu","串カツだるま"],["f","มื้อเช้า Komeda","Komeda breakfast","コメダ珈琲"],["t","รถไฟไป USJ","Train to USJ","USJへ"],["s","เต็มวันที่ USJ","All day at USJ","USJで一日"],["f","มื้อเที่ยงในสวนสนุก","Lunch in the park","パークでランチ"],["f","Rainforest Cafe","Rainforest Cafe","Rainforest Cafe"],["t","กลับ Namba","Back to Namba","難波へ"],["f","ตื่นเช้า","Early start","早起き・朝食"],["k","ซื้อตั๋วโคยะซัง","Buy Koyasan ticket","高野山きっぷを買う"],["t","รถไฟ Koya","Limited Express Koya","特急こうや"],["c","กระเช้า และรถเมล์","Cable car and bus","ケーブルとバス"],["s","โอคุโนอิน","Okunoin","奥之院"],["f","อาหารวัด Shojin","Temple lunch","精進料理"],["s","Danjo Garan และ Kongobuji","Danjo Garan, Kongobuji","壇上伽藍と金剛峯寺"],["r","ว่าง ซื้อของฝาก","Free, souvenirs","自由時間・お土産"],["c","กระเช้าลงเขา","Cable car down","下山"],["t","รถไฟกลับ Namba","Train to Namba","難波へ"],["f","มื้อเย็น แล้วแต่แรง","Dinner, open","夕食（自由）"],["f","ตื่น มื้อเช้า","Wake and breakfast","起床・朝食"],["t","Midosuji ไป Minoh","Midosuji to Minoh","御堂筋線で箕面へ"],["b","บัสไป Katsuoji","Bus to Katsuoji","バスで勝尾寺へ"],["s","วัดดารุมะ Katsuoji","Katsuoji daruma temple","勝尾寺"],["b","บัสกลับ Minoh","Bus back to Minoh","バスで箕面へ"],["f","Ringer Hut","Ringer Hut","リンガーハット"],["t","แยกทีม ไปปราสาท","Split, to the castle","大阪城へ"],["t","ไป Tennoji","To Tennoji","天王寺へ"],["s","ปราสาทโอซาก้า","Osaka Castle","大阪城"],["s","Abeno Harukas","Abeno Harukas","あべのハルカス"],["r","ว่าง หรือ Shitennoji","Free, or Shitennoji","自由時間・四天王寺"],["t","JR ไปอุเมดะ","JR to Umeda","JRで梅田へ"],["t","Midosuji ไปอุเมดะ","Midosuji to Umeda","御堂筋線で梅田へ"],["r","เดินเล่นอุเมดะ","Stroll Umeda","梅田散策"],["s","ชมพระอาทิตย์ตก Umeda Sky","Sunset at Umeda Sky","梅田スカイの夕日"],["f","มื้อเย็น HEP FIVE","Dinner at HEP FIVE","HEP FIVEで夕食"],["t","กลับ Namba","Back to Namba","難波へ"],["f","มื้อเช้า","Breakfast","朝食"],["t","Kintetsu ไปนารา","Kintetsu to Nara","近鉄で奈良へ"],["s","Kasuga Taisha และกวาง","Kasuga Taisha and deer","春日大社と鹿"],["f","ข้าวหม้อดิน","Kamameshi lunch","釜めし"],["t","กลับ Namba","Back to Namba","難波へ"],["t","ไป Osakako","To Osakako","大阪港へ"],["s","Kaiyukan","Kaiyukan Aquarium","海遊館"],["s","ชิงช้าสวรรค์เทมโปซาน","Tempozan Ferris wheel","天保山大観覧車"],["t","กลับ Namba","Back to Namba","難波へ"],["r","ว่าง ช้อปเบาๆ","Free, shopping","自由時間"],["f","ยากินิกุส่งท้าย","Farewell yakiniku","焼肉"],["h","จัดกระเป๋า","Pack up","荷造り"],["h","จัดกระเป๋าให้เรียบร้อย","Finish packing","荷造り"],["f","ตลาด Kuromon","Kuromon Market","黒門市場"],["g","ช้อปรอบเก็บตก","Last shopping","買い物"],["h","เช็กเอาท์","Check out","チェックアウト"],["s","ศาลเจ้านัมบะยาซากะ","Namba Yasaka Shrine","難波八阪神社"],["r","ว่าง 6 ชม.","Free for 6 hours","自由時間（6時間）"],["g","รับกระเป๋า","Collect bags","荷物を受け取る"],["t","Rapi:t ไป KIX","Rapi:t to KIX","ラピートで関空へ"],["p","เช็กอินที่ KIX","Airport check-in","搭乗手続き"],["r","รอขึ้นเครื่อง","Wait to board","搭乗待ち"],["p","บินกลับกรุงเทพฯ","Fly home","帰国便"]]</script>
+<script id="ui-js">
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s);};
+  var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s));};
+  function el(tag,cls,html){var e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e;}
+  var P={
+    p:'M17.8 19.2 16 11l3.5-3.5c1-1 1.5-3 .5-4s-3-.5-4 .5L12.5 7.5 4.3 5.7 3 7l6.5 4L6 15H3l-1 1 4 2 2 4 1-1v-3l4-3.5 4 6.5z',
+    t:'M7 3h10a2 2 0 012 2v10a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zM5 10h14M9 14h.01M15 14h.01M8 17l-2 4M16 17l2 4',
+    b:'M5 5a2 2 0 012-2h10a2 2 0 012 2v12H5zM5 11h14M7 17v3M17 17v3M8 14h.01M16 14h.01',
+    w:'M13 4a1 1 0 102 0 1 1 0 00-2 0zM7 21l3-4 1-5-3 2v3M11 12l3 2 4 1M10 17l3 1 1 3',
+    f:'M5 3v7a2 2 0 004 0V3M7 3v18M17 3c-2 1-3 4-3 7v3h3v8M17 3v10',
+    h:'M3 19V6M3 13h18v6M21 13v-2a3 3 0 00-3-3h-7v5M7 11h.01',
+    s:'M4 6c5 1.5 11 1.5 16 0M5 10h14M7 7v14M17 7v14M12 7v3',
+    g:'M5 8h14l-1 13H6zM9 8V6a3 3 0 016 0v2',
+    r:'M5 9h12v5a5 5 0 01-5 5H10a5 5 0 01-5-5zM17 11h1a2.5 2.5 0 010 5h-1M9 3v2M13 3v2',
+    k:'M4 7h16v3a2 2 0 000 4v3H4v-3a2 2 0 000-4zM14 7v10',
+    c:'M2 6l20-3M12 4.5V9M6 9h12v9a2 2 0 01-2 2H8a2 2 0 01-2-2zM6 14h12',
+    chev:'M9 6l6 6-6 6',
+    plan:'M6 19a2 2 0 100-4 2 2 0 000 4zM18 9a2 2 0 100-4 2 2 0 000 4zM8 17h7a3 3 0 000-6H9a3 3 0 010-6h7',
+    money:'M3 7h16a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2zM3 7V6a2 2 0 012-2h11v3M17 13.5h.01',
+    bed:'M3 19V6M3 13h18v6M21 13v-2a3 3 0 00-3-3h-7v5M7 11h.01',
+    check:'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01'
+  };
+  function icon(k,cls){return '<svg class="'+(cls||'i')+'" viewBox="0 0 24 24" aria-hidden="true"><path d="'+P[k]+'"/></svg>';}
+  var T=JSON.parse($('#ui-titles').textContent);
+  var L={
+    th:{left:function(n){return 'อีก '+n+' วันเดินทาง';},now:function(n){return 'วันที่ '+n+' ของทริป';},done:'จบทริปแล้ว',plan:'แผน',day:'วันที่',a:'ทีม A',b:'ทีม B',usj:'ไป USJ',no:'ไป Koyasan',per:'ต่อคน',all:'รวม 4 คน',more:'ตารางละเอียด',cats:['ตั๋วเครื่องบิน','ที่พัก','อาหาร','ค่าเข้า','เดินทาง','WiFi','งบกลาง'],month:['ก.พ.','มี.ค.']},
+    en:{left:function(n){return n+' days to go';},now:function(n){return 'Trip day '+n;},done:'Trip finished',plan:'Plan',day:'Day',a:'Team A',b:'Team B',usj:'With USJ',no:'With Koyasan',per:'per person',all:'4 people',more:'Full tables',cats:['Flights','Stay','Food','Admission','Transport','WiFi','Shared fund'],month:['Feb','Mar']},
+    ja:{left:function(n){return '出発まであと'+n+'日';},now:function(n){return '旅行'+n+'日目';},done:'旅行は終了しました',plan:'予定',day:'Day',a:'Aチーム',b:'Bチーム',usj:'USJあり',no:'高野山',per:'1人あたり',all:'4人合計',more:'詳しい表',cats:['航空券','宿泊','食事','入場料','交通','WiFi','共通費'],month:['2月','3月']}
+  };
+  function lang(){return L[document.documentElement.lang]?document.documentElement.lang:'th';}
+  var IDX={th:1,en:2,ja:3};
+
+  /* stops */
+  var teamA=[76,78,81,83], teamB=[77,79,80,82];
+  var stops=$$('.plan-row').map(function(row,i){
+    var t=T[i]; if(!t) return null;
+    var d=el('details','stop'+(row.classList.contains('open')?' free':''));
+    var s=el('summary'), time=$('.time',row), team=teamA.indexOf(i)>=0?'a':teamB.indexOf(i)>=0?'b':'';
+    var title=el('span','st'); 
+    s.appendChild(time); s.appendChild(el('span','ic',icon(t[0]))); s.appendChild(title); s.insertAdjacentHTML('beforeend',icon('chev','chev i'));
+    var more=el('div','more');
+    row.parentNode.insertBefore(d,row); more.appendChild(row); d.appendChild(s); d.appendChild(more);
+    return {d:d,title:title,t:t,team:team,time:time.textContent.trim()};
+  }).filter(Boolean);
+
+  /* days */
+  var days=$$('.day'), keys=['1','2','3','4','5','6','7','8'], dayOf=[0,1,2,3,4,4,5,6,7];
+  var osaka=$('#osaka-leg'), kyoto=$('#kyoto-leg');
+  kyoto.classList.add('plan');
+  days.forEach(function(d,i){
+    d.style.setProperty('--c', dayOf[i]<3?'var(--kyoto)':'var(--osaka)');
+    var c=$('details.day-card',d); c.open=true;
+    $$('details.stop',d).forEach(function(s,n){s.style.setProperty('--n',Math.min(n,12));});
+  });
+  var seg=el('div','seg'); seg.innerHTML='<button type="button">USJ</button><button type="button">Koyasan</button>';
+  days[4].parentNode.insertBefore(seg,days[4]);
+  var route=el('div','route'); route.appendChild(el('span','track'));
+  var dates=[[27,0],[28,0],[1,1],[2,1],[3,1],[4,1],[5,1],[6,1]];
+  var cur=0, five=0;
+  var rb=keys.map(function(k,i){
+    var b=el('button','', '<span class="dot">'+k+'</span><span class="dd"></span>'); b.type='button';
+    b.style.setProperty('--c', i<3?'var(--kyoto)':'var(--osaka)');
+    b.addEventListener('click',function(){show(i,true);});
+    route.appendChild(b); return b;
+  });
+  function show(i,scroll){
+    cur=i;
+    var index=i<4?i:i===4?4+five:i+1;
+    days.forEach(function(d,n){d.classList.toggle('on',n===index);});
+    rb.forEach(function(b,n){b.setAttribute('aria-pressed',n===i);});
+    seg.hidden=i!==4;
+    $$('button',seg).forEach(function(b,n){b.setAttribute('aria-pressed',n===five);});
+    if(scroll){var y=route.getBoundingClientRect().top+scrollY-8; if(scrollY>y) scrollTo({top:y,behavior:'smooth'});}
+  }
+  $$('button',seg).forEach(function(b,n){b.addEventListener('click',function(){five=n;show(4);budget(n);});});
+  /* keep Day 5B choice before the day it controls */
+  osaka.insertBefore(seg,osaka.firstChild); kyoto.appendChild(seg);
+  $$('.day',osaka).forEach(function(d){kyoto.appendChild(d);});
+
+  /* hero, then plan right under it */
+  var hero=$('#overview'), top=el('div','hero-top','<span class="countdown"></span>');
+  top.appendChild($('.lang')); hero.insertBefore(top,hero.firstChild); hero.appendChild(route);
+  hero.parentNode.insertBefore(kyoto,hero.nextSibling);
+
+  /* budget */
+  var B=[[72000,19860,40400,24080,11088,1960,10000],[72000,19860,39400,8720,13008,1960,10000]];
+  var bsec=$('#budget'), money=el('div','money'), mode=0, shown=0;
+  money.innerHTML='<div class="seg"><button type="button"></button><button type="button"></button></div><div class="big">฿0</div><div class="sub"></div><div class="bars">'+B[0].map(function(){return '<div class="bar"><span></span><div><i></i></div><b></b></div>';}).join('')+'</div>';
+  bsec.insertBefore(money,$('.section-head',bsec).nextSibling);
+  var fmt=function(n){return '฿'+Math.round(n).toLocaleString('en-US');};
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches, seen=false, raf=0;
+  function count(to){
+    cancelAnimationFrame(raf); var from=shown, t0=null, big=$('.big',money);
+    if(still){shown=to; big.textContent=fmt(to); return;}
+    raf=requestAnimationFrame(function step(ts){t0=t0||ts; var k=Math.min(1,(ts-t0)/600); shown=from+(to-from)*(1-Math.pow(1-k,3)); big.textContent=fmt(shown); if(k<1) raf=requestAnimationFrame(step);});
+  }
+  function budget(m){
+    mode=m; var l=L[lang()], v=B[m], total=v.reduce(function(a,b){return a+b;},0), max=Math.max.apply(0,v);
+    $$('.seg button',money).forEach(function(b,n){b.textContent=n?l.no:l.usj; b.setAttribute('aria-pressed',n===m);});
+    $('.sub',money).textContent=l.per+' · '+l.all+' '+fmt(total);
+    $$('.bar',money).forEach(function(r,n){$('span',r).textContent=l.cats[n]; $('b',r).textContent=fmt(v[n]/4); $('i',r).style.setProperty('--w',seen?Math.max(.02,v[n]/max):0);});
+    if(seen) count(total/4);
+  }
+  $$('.seg button',money).forEach(function(b,n){b.addEventListener('click',function(){five=n;budget(n);show(cur);});});
+  new IntersectionObserver(function(es,o){if(es[0].isIntersecting){seen=true;o.disconnect();budget(mode);}},{threshold:.2}).observe(money);
+
+  /* detail tables behind one row */
+  var full=el('div','section fold','<div class="section-head"><h2></h2></div>');
+  var node=money.nextSibling; while(node){var nx=node.nextSibling; if(node.nodeType===1&&!node.classList.contains('section-lede')&&!node.classList.contains('budget-grid')) full.appendChild(node); node=nx;}
+  var tables=$('.budget-grid .exp-wrap',bsec), note=$('.budget-grid .callout',bsec);
+  if(tables) full.appendChild(tables); if(note) full.appendChild(note);
+  bsec.appendChild(full);
+
+  /* fold the reference sections */
+  function fold(sec){
+    var h=$('.section-head',sec); if(!h) return;
+    h.insertAdjacentHTML('beforeend',icon('chev','chev'));
+    h.tabIndex=0; h.setAttribute('role','button'); h.setAttribute('aria-expanded','false');
+    var go=function(){var o=sec.classList.toggle('open'); h.setAttribute('aria-expanded',o);};
+    h.addEventListener('click',go);
+    h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+  }
+  fold(full);
+  ['flights','fixes','stay','discover','checklist','tips','shopping'].forEach(function(id){var s=document.getElementById(id); if(s){s.classList.add('fold'); fold(s);}});
+
+  /* checklist remembers ticks */
+  var KEY='jt2027-check', done={}; try{done=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){}
+  $$('#checklist li').forEach(function(li,n){
+    li.tabIndex=0; li.setAttribute('role','checkbox'); li.setAttribute('aria-checked',!!done[n]);
+    var go=function(){done[n]=!done[n]; li.setAttribute('aria-checked',!!done[n]); try{localStorage.setItem(KEY,JSON.stringify(done));}catch(e){}};
+    li.addEventListener('click',go);
+    li.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+  });
+
+  /* bottom bar */
+  var inner=$('.nav-inner');
+  var tabs=[['#overview','plan'],['#budget','money'],['#stay','bed'],['#checklist','check']].map(function(t,n){
+    var a=el('a','tab',icon(t[1])+'<span></span>'); a.href=t[0]; inner.appendChild(a);
+    a.addEventListener('click',function(){var s=$(t[0]); if(s.classList.contains('fold')&&!s.classList.contains('open')) $('.section-head',s).click(); mark(n);});
+    return a;
+  });
+  function mark(n){tabs.forEach(function(a,i){if(i===n) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');});}
+  mark(0);
+
+  /* date aware */
+  var start=new Date(2027,1,27), today=new Date(); today.setHours(0,0,0,0);
+  var diff=Math.round((start-today)/864e5), trip=diff<=0&&diff>-8?-diff:-1;
+
+  /* strip emoji left inside translated text */
+  function clean(){
+    var w=document.createTreeWalker($('.wrap'),NodeFilter.SHOW_TEXT), n;
+    while((n=w.nextNode())){var v=n.nodeValue.replace(/(\u{1F6B6}|\u{1F64F}|\u{1F4A1})\uFE0F?\s*/gu,''); if(v!==n.nodeValue) n.nodeValue=v;}
+  }
+  function paint(){
+    var l=L[lang()], i=IDX[lang()];
+    stops.forEach(function(s){
+      var name=s.t[i];
+      s.title.textContent=name;
+      if(s.team) s.title.insertAdjacentHTML('afterbegin','<span class="team">'+l[s.team]+'</span>');
+    });
+    $('.countdown').textContent=diff>0?l.left(diff):trip>=0?l.now(trip+1):l.done;
+    rb.forEach(function(b,n){$('.dd',b).textContent=lang()==='ja'?(dates[n][1]+2)+'/'+dates[n][0]:dates[n][0]+' '+l.month[dates[n][1]]; b.setAttribute('aria-label',l.day+' '+(n+1));});
+    $('span',tabs[0]).textContent=l.plan;
+    ['c1','c3','c7'].forEach(function(k,n){var src=$('.nav-inner a[data-i="'+k+'"]'); $('span',tabs[n+1]).textContent=src?src.textContent:'';});
+    $('h2',full).textContent=l.more;
+    budget(mode); clean();
+  }
+  new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  show(trip>=0?trip:0); paint();
+
+  if(trip>=0){
+    var now=new Date(), mins=now.getHours()*60+now.getMinutes(), hit=null;
+    $$('.day.on details.stop').forEach(function(d){var m=$('.time',d).textContent.match(/^~?(\d\d):(\d\d)/); if(m&&+m[1]*60+ +m[2]<=mins) hit=d;});
+    if(hit) hit.classList.add('now');
   }
 })();
 </script>
