@@ -458,6 +458,7 @@ details.info li a{display:inline-block;color:var(--kyoto);min-height:28px;}
 .mapbody td a{color:var(--kyoto);}
 .mapbody p{font-size:.82rem;color:var(--ink-soft);margin:10px 0 0;}
 .mapbody .attr{font-size:.72rem;}
+.shin .more .desc{white-space:pre-line;}
 </style>
 </head>
 <body>
@@ -1205,20 +1206,25 @@ var SH={
  d1:['พุธ 3 มี.ค. · ขาไป','Wed 3 Mar · going','3/3(水)・行き'],
  d2:['พฤหัส 4 มี.ค. · ขากลับ','Thu 4 Mar · coming back','3/4(木)・帰り'],
  rows:[[
-  ['07:15','h',['ออกจาก APA ไปสถานี Osaka','Leave APA for Osaka Station','APAから大阪駅へ'],['ฝากกระเป๋าใบใหญ่ไว้ที่โรงแรม Midosuji Line จาก Namba ไป Umeda ราว 10 นาที ถึงชานชาลา JR ก่อน 07:45','Leave big bags at the hotel. Midosuji Line Namba → Umeda, about 10 min. Be on the JR platform by 07:45.','大きい荷物はホテルへ。御堂筋線で難波→梅田(約10分)。7:45までにJRのホームへ。']],
-  ['~08:00','t',['รถไฟ Hida ตรง','Direct Limited Express Hida','特急ひだ(直通)'],['ออกจาก Osaka 07:58 หรือ 08:02 แล้วแต่วัน ไม่ต้องเปลี่ยนขบวน ซื้อข้าวกล่องขึ้นไป','Leaves Osaka 07:58 or 08:02 depending on the date. No transfer. Buy a bento first.','大阪発7:58か8:02。乗り換えなし。駅弁を買って乗車。']],
-  ['12:14','f',['ถึงทาคายามะ กินข้าว','Takayama and lunch','高山で昼食'],['ซื้อตั๋วบัส+กระเช้า ¥7,700 ที่ Takayama Nohi Bus Center ติดสถานี เลือกวันใช้ 4 มี.ค.','Buy the bus + ropeway ticket (¥7,700) at Takayama Nohi Bus Center by the station, dated 4 Mar.','駅隣の高山濃飛バスセンターで3/4利用のバス+ロープウェイ券(¥7,700)を購入。']],
-  ['13:30','h',['ฝากเป้ที่โรงแรม','Drop bags at the hotel','ホテルに荷物を預ける'],['Wat Hotel เดินราว 8–10 นาที เช็กอินตามเวลาโรงแรม','Wat Hotel is about an 8–10 minute walk. Check in at the hotel’s time.','Wat Hotelまで徒歩約8〜10分。']],
-  ['14:00','w',['เดินเมืองเก่า','Old town walk','古い町並を散策'],['Sanmachi Suji กินเนื้อฮิดะ ซื้อของฝาก','Sanmachi Suji, Hida beef, souvenirs.','さんまち通り、飛騨牛、お土産。']],
-  ['19:00','r',['มื้อเย็น แช่น้ำร้อน นอน','Dinner, bath, sleep','夕食・入浴・就寝'],['ห้องอาบน้ำรวมที่โรงแรม นอนเร็ว พรุ่งนี้ตื่นเช้า','Use the hotel’s large bath and sleep early.','大浴場に入って早めに就寝。']]
+  ['07:15','h',['ออกจาก APA ไปสถานี Osaka','Leave APA for Osaka Station','APAから大阪駅へ'],['ฝากกระเป๋าใบใหญ่ไว้ที่โรงแรม\nMidosuji Line Namba → Umeda ~10 นาที\nราคา: ¥240 ≈ ฿48\nถึงชานชาลา JR ก่อน 07:45','Leave big bags at the hotel.\nMidosuji Line Namba → Umeda, ~10 min\nCost: ¥240 ≈ ฿48\nBe on the JR platform by 07:45.','大きい荷物はホテルへ。\n御堂筋線 難波→梅田 約10分\n料金: ¥240 ≈ ฿48\n7:45までにJRのホームへ。']],
+  ['~08:00','t',['รถไฟ Hida ตรง','Direct Limited Express Hida','特急ひだ(直通)'],['ออกจาก Osaka 07:58 หรือ 08:02\nราคา: ~¥9,000 ≈ ฿1,800 ต่อคน (ประมาณ)\nข้าวกล่องบนรถ ~¥1,200 ≈ ฿240','Leaves Osaka 07:58 or 08:02\nCost: ~¥9,000 ≈ ฿1,800 each (estimate)\nBento ~¥1,200 ≈ ฿240','大阪発7:58か8:02\n料金: 約¥9,000 ≈ ฿1,800(概算)\n駅弁 約¥1,200 ≈ ฿240']],
+  ['12:14','f',['ถึงทาคายามะ ซื้อตั๋วบัส+กระเช้า','Takayama: buy bus + ropeway ticket','高山でバス+ロープウェイ券'],['ซื้อที่ Takayama Nohi Bus Center ติดสถานีรถไฟ เลือกวันใช้ 4 มี.ค.\nราคา: ¥7,700 ≈ ฿1,540 ต่อคน\nรวมบัสไป-กลับ + กระเช้าไป-กลับ','At Takayama Nohi Bus Center beside the station. Date it 4 Mar.\nCost: ¥7,700 ≈ ฿1,540 each\nIncludes return bus and return ropeway.','駅隣の高山濃飛バスセンターで3/4利用分を購入。\n料金: ¥7,700 ≈ ฿1,540\nバス往復とロープウェイ往復込み。']],
+  ['13:30','h',['ฝากเป้ที่โรงแรม','Drop bags at the hotel','ホテルに荷物を預ける'],['Wat Hotel เดิน ~550 ม. 8–10 นาที\nราคา: ฿972 ต่อคน (ห้องรวม 4 คน ฿3,886)','Wat Hotel, ~550 m, 8–10 min walk\nCost: ฿972 each (฿3,886 for four)','Wat Hotel 約550m 徒歩8〜10分\n料金: 1人฿972(4名฿3,886)']],
+  ['14:00','w',['เดินเมืองเก่า','Old town walk','古い町並を散策'],['Sanmachi Suji เดินฟรี\nราคา: ของกินเล่น ~¥1,000 ≈ ฿200','Sanmachi Suji, free to walk\nCost: snacks ~¥1,000 ≈ ฿200','さんまち通り 無料\n料金: 食べ歩き 約¥1,000 ≈ ฿200']],
+  ['19:00','r',['มื้อเย็น แช่น้ำร้อน นอน','Dinner, bath, sleep','夕食・入浴・就寝'],['ราคา: เนื้อฮิดะ ~¥3,000 ≈ ฿600\nแช่น้ำที่โรงแรม นอนก่อน 22:00','Cost: Hida beef ~¥3,000 ≈ ฿600\nBath at the hotel, asleep by 22:00.','料金: 飛騨牛 約¥3,000 ≈ ฿600\n大浴場の後、22時までに就寝。']]
  ],[
-  ['~06:30','h',['เช็กเอาต์ ฝากกระเป๋า','Check out, leave bags','チェックアウト・荷物預け'],['ถามโรงแรมตอนจองว่าฝากได้ถึงบ่าย ซื้อมื้อเช้าจากร้านสะดวกซื้อ','Confirm when booking that they hold bags until afternoon. Grab breakfast at a convenience store.','午後まで荷物を預かれるか予約時に確認。朝食はコンビニで。']],
-  ['07:00','b',['บัสไปกระเช้า','Bus to the ropeway','ロープウェイ行きバス'],['ขึ้นที่ Takayama Nohi Bus Center ลงป้ายสุดท้าย 新穂高ロープウェイ ไม่ต้องจอง','Board at Takayama Nohi Bus Center, ride to the last stop 新穂高ロープウェイ. No reservation.','高山濃飛バスセンター発、終点の新穂高ロープウェイで下車。予約不要。']],
-  ['09:00','c',['กระเช้าชินโฮตากะ','Shin-Hotaka Ropeway','新穂高ロープウェイ'],['ถึงราว 08:45 แลกคูปองเป็นตั๋ว ขึ้นถึง 2,156 ม. ลมแรงอาจหยุดวิ่ง','Arrive about 08:45, exchange the coupon, ride up to 2,156 m. Strong wind can stop it.','8:45頃着。引換券を交換して標高2,156mへ。強風で運休あり。']],
-  ['11:55','b',['บัสกลับทาคายามะ','Bus back to Takayama','バスで高山へ'],['ถึงราว 13:31 ถ้าพลาด มีเที่ยว 12:55 (ถึง 14:31)','Arrives about 13:31. Backup 12:55, arriving 14:31.','13:31頃着。逃したら12:55発(14:31着)。']],
-  ['13:40','g',['รับกระเป๋า ซื้อของฝาก','Collect bags, shop','荷物を受け取り買い物'],['กลับถึงสถานีก่อน 15:10','Be at the station by 15:10.','15:10までに駅へ。']],
-  ['~15:30','t',['รถไฟ Hida ตรงกลับ','Direct Hida back','特急ひだで大阪へ'],['เวลาประมาณ ต้องเช็กตอนจอง','Approximate; confirm when booking.','時刻は目安。予約時に確認。']],
-  ['~19:50','h',['ถึงโอซาก้า กลับ APA','Arrive Osaka, back to APA','大阪着・APAへ'],['มื้อเย็นแถว Namba ตามแรง','Dinner around Namba if you feel like it.','夕食は難波周辺で気軽に。']]
+  ['05:45','r',['ตื่นนอน','Wake up','起床'],['อาบน้ำ เก็บกระเป๋า ใส่ชุดกันหนาวเต็มชุด (บนยอด −5°C หรือต่ำกว่า)','Shower, pack, dress fully for the cold (−5°C or lower at the top).','支度と防寒(山頂は−5°C以下も)。']],
+  ['06:20','h',['เช็กเอาต์ ฝากกระเป๋า','Check out, leave bags','チェックアウト・荷物預け'],['ฝากที่ฟรอนต์ เอาไปแค่เป้เล็ก (กระเช้าคิดเงินถ้าเกิน 6 กก.)\nราคา: ฝากที่โรงแรมปกติฟรี ต้องถามก่อนจอง\nถ้าไม่ได้ ใช้ล็อกเกอร์สถานี ~¥700 ≈ ฿140','Leave luggage at the desk and take a small pack (over 6 kg costs extra).\nCost: Usually free at hotels, confirm first\nOtherwise a station locker ~¥700 ≈ ฿140','大きい荷物はフロントへ(6kg超は有料)。\n料金: ホテル預けは通常無料、要確認\n駅ロッカーなら約¥700 ≈ ฿140']],
+  ['06:30','w',['เดินไปสถานีบัส','Walk to the bus center','バスセンターへ'],['Takayama Nohi Bus Center (ติดสถานีรถไฟ) ~550 ม. 8–10 นาที\nแวะร้านสะดวกซื้อ ซื้อมื้อเช้า\nราคา: ~¥600 ≈ ฿120','Takayama Nohi Bus Center, next to the station, ~550 m, 8–10 min\nBuy breakfast at a convenience store\nCost: ~¥600 ≈ ฿120','駅隣の高山濃飛バスセンターへ約550m・8〜10分\nコンビニで朝食\n料金: 約¥600 ≈ ฿120']],
+  ['07:00','b',['ขึ้นบัสไปกระเช้า','Bus to the ropeway','ロープウェイ行きバス'],['ขึ้นที่ Bus Center สายไป 新穂高ロープウェイ ควรรอก่อน 06:45\nนั่งยาว ~1 ชม. 45 นาที ลงป้ายสุดท้าย\nราคา: รวมในตั๋ว ¥7,700 แล้ว (ซื้อแยก ¥2,200 ≈ ฿440)','Take the bus for 新穂高ロープウェイ; be there by 06:45.\n~1 h 45 min to the last stop\n料金: Covered by the ticket (single ¥2,200 ≈ ฿440)','新穂高ロープウェイ行き。6:45までに乗り場へ。\n終点まで約1時間45分\n料金: 券に含まれる(単独¥2,200 ≈ ฿440)']],
+  ['08:45','k',['ถึง แลกตั๋วกระเช้า','Arrive, exchange the ticket','到着・乗車券に交換'],['เดินจากป้าย ~50 ม. เอาคูปองแลกที่เคาน์เตอร์ (新穂高温泉駅)\nราคา: ฟรี · เป้เกิน 6 กก. ตั๋วสัมภาระไป-กลับ ¥1,000 ≈ ฿200','~50 m from the stop. Exchange the coupon at the counter (新穂高温泉駅).\n料金: Free · baggage over 6 kg ¥1,000 ≈ ฿200 return','バス停から約50m。新穂高温泉駅の窓口で交換。\n料金: 無料・6kg超の手荷物券は往復¥1,000 ≈ ฿200']],
+  ['09:00','c',['ขึ้นกระเช้า 2 ช่วง','Ride both ropeway sections','ロープウェイ2区間'],['ช่วงที่ 1 ออก 09:00 → เดินเปลี่ยนสถานี → ช่วงที่ 2 ออก 09:15\nถึงยอด (西穂高口駅) ~09:25\nราคา: รวมในตั๋ว (ซื้อแยก ¥3,800 ≈ ฿760)\nตั๋วขึ้นเร็ว ¥300 ≈ ฿60 เลือกได้','No.1 at 09:00 → walk across → No.2 at 09:15\nSummit station (西穂高口駅) ~09:25\n料金: Included (alone ¥3,800 ≈ ฿760)\nOptional priority ticket ¥300 ≈ ฿60','第1 9:00 → 乗り換え → 第2 9:15\n西穂高口駅 9:25頃\n料金: 券に含まれる(単独¥3,800 ≈ ฿760)\n優先乗車券¥300 ≈ ฿60(任意)']],
+  ['09:25','s',['ชมวิวบนยอด 2,156 ม.','Summit views, 2,156 m','山頂展望(2,156m)'],['ดาดฟ้าชมวิวแอลป์ญี่ปุ่น เดินเล่นหิมะ ~1 ชม. 15 นาที\nราคา: ดาดฟ้าฟรี · เครื่องดื่มร้อน ~¥500 ≈ ฿100','Observation deck and snow, about 1 h 15 min\nCost: Deck free · hot drink ~¥500 ≈ ฿100','展望台と雪景色 約1時間15分\n料金: 展望台無料・温かい飲み物 約¥500 ≈ ฿100']],
+  ['10:45','c',['ลงกระเช้า','Ride down','下山'],['ช่วงที่ 2 ออก 10:45 → ช่วงที่ 1 ออก 11:00 ถึงข้างล่าง ~11:05\nเผื่อคิว ถ้าพลาดยังลงรอบ 11:15 ทันบัส\nราคา: รวมในตั๋ว','No.2 at 10:45 → No.1 at 11:00, down ~11:05\nThe 11:15 car still makes the bus.\nCost: Included','第2 10:45 → 第1 11:00、11:05頃下着\n11:15でもバスに間に合う\n料金: 券に含まれる']],
+  ['11:55','b',['บัสกลับทาคายามะ','Bus back to Takayama','バスで高山へ'],['ขึ้นหน้าสถานีกระเช้า ป้ายเดิม ถึง ~13:31\nพลาดมีเที่ยว 12:55 (ถึง 14:31)\nราคา: รวมในตั๋ว','Same stop outside the station, arrives ~13:31\nBackup 12:55 (arrives 14:31)\nCost: Included','駅前の同じ停留所から、13:31頃着\n予備は12:55(14:31着)\n料金: 券に含まれる']],
+  ['13:35','f',['มื้อเที่ยง รับกระเป๋า','Lunch, collect bags','昼食・荷物受け取り'],['ราเมงทาคายามะใกล้สถานี แล้วเดินรับกระเป๋า\nราคา: ~¥1,200 ≈ ฿240\nกลับถึงสถานีก่อน 15:10','Takayama ramen near the station, then collect bags\nCost: ~¥1,200 ≈ ฿240\nBe at the station by 15:10.','駅近くで高山ラーメン後、荷物受け取り\n料金: 約¥1,200 ≈ ฿240\n15:10までに駅へ。']],
+  ['~15:30','t',['รถไฟ Hida ตรงกลับ','Direct Hida back','特急ひだで大阪へ'],['สถานี JR Takayama เวลาประมาณ ต้องเช็กตอนจอง\nราคา: ~¥9,000 ≈ ฿1,800 ต่อคน','From JR Takayama; time is approximate, confirm when booking.\nCost: ~¥9,000 ≈ ฿1,800 each','JR高山駅発。時刻は予約時に確認。\n料金: 約¥9,000 ≈ ฿1,800']],
+  ['~19:50','h',['ถึงโอซาก้า กลับ APA','Arrive Osaka, back to APA','大阪着・APAへ'],['Midosuji Line Umeda → Namba\nราคา: ¥240 ≈ ฿48 · มื้อเย็น ~¥1,500 ≈ ฿300','Midosuji Line Umeda → Namba\nCost: ¥240 ≈ ฿48 · dinner ~¥1,500 ≈ ฿300','御堂筋線 梅田→難波\n料金: ¥240 ≈ ฿48・夕食 約¥1,500 ≈ ฿300']]
  ]],
  info:[
   [['วิธีซื้อ ทีละขั้น','How to buy, step by step','買い方(順番)'],[
@@ -1228,6 +1234,13 @@ var SH={
    ['ถึงญี่ปุ่นแล้ว: รับตั๋วรถไฟที่ JR สถานี KIX, Kyoto หรือ Osaka ใช้บัตรใบที่จองและพาสปอร์ต','In Japan: collect train tickets at KIX, Kyoto or Osaka with the booking card and passport.','日本到着後:予約カードと旅券で関空・京都・大阪駅で受け取り。'],
    ['3 มี.ค. ที่ Takayama Bus Center: ซื้อตั๋วบัส 2 วัน+กระเช้า ¥7,700 × 4 = ¥30,800 ใช้วันเดียวก็ยังถูกกว่าซื้อแยก (¥8,200)','3 Mar at Takayama Bus Center: buy the 2-day bus + ropeway ticket, ¥7,700 × 4 = ¥30,800. Cheaper than separate tickets (¥8,200) even for one day.','3/3 濃飛バスセンターで2日券 ¥7,700×4。1日利用でも別々(¥8,200)より得。','https://nouhibus-ticket.triplabo.com/en/product/prod_agpivjw7tb4wvkwbecm4ot5aey'],
    ['4 มี.ค. ที่สถานีกระเช้า: แลกคูปองเป็นตั๋วกระเช้า','4 Mar at the ropeway: exchange the coupon for a ticket.','3/4 ロープウェイ駅で引換券を交換。']]],
+  [['ลงรถที่ไหน เดินไปที่พักยังไง','Where to get off and how to walk','下車場所と宿までの道'],[
+   ['3 มี.ค.: ลงรถไฟที่สถานี JR Takayama (高山駅) วันนี้ไม่ต้องนั่งรถเมล์','3 Mar: get off at JR Takayama Station (高山駅). No bus today.','3/3:JR高山駅で下車。この日はバス不要。'],
+   ['ออกทางตะวันออก (白山口) สถานีรถเมล์ 高山濃飛バスセンター อยู่ติดกัน ซื้อตั๋วบัส+กระเช้าที่นี่','Take the east exit (白山口). 高山濃飛バスセンター is next door; buy the ticket there.','東口(白山口)を出てすぐの高山濃飛バスセンターで券を購入。'],
+   ['เดินไป Wat Hotel (花里町3丁目39-1) ทางทิศใต้ ~550 ม. 8–10 นาที','Walk south to Wat Hotel (花里町3丁目39-1), ~550 m, 8–10 min.','南へ約550m、Wat Hotel(花里町3丁目39-1)まで8〜10分。','https://www.google.com/maps/dir/?api=1&origin=36.1418655,137.2514119&destination=36.1371183,137.2529859&travelmode=walking'],
+   ['4 มี.ค. 07:00: ขึ้นที่ Bus Center สาย 新穂高ロープウェイ (รีวิวบอกชานชาลา 5 ดูป้ายอีกที) ถึงก่อน 06:45','4 Mar 07:00: board at the Bus Center for 新穂高ロープウェイ (stop 5 per a review, check the sign). Be there by 06:45.','3/4 7:00:バスセンターから新穂高ロープウェイ行き(口コミでは5番、要確認)。6:45までに。'],
+   ['ลงป้ายสุดท้าย 新穂高ロープウェイ หน้ากระเช้า ~50 ม. ขากลับ 11:55 ป้ายเดิม','Get off at the last stop, ~50 m from the ropeway. Return 11:55 from the same stop.','終点で下車、ロープウェイまで約50m。帰りは11:55に同じ停留所。'],
+   ['ถามทางให้โชว์: 新穂高ロープウェイ行きのバス乗り場はどこですか？','Show this to ask the way: 新穂高ロープウェイ行きのバス乗り場はどこですか？','道を尋ねる:新穂高ロープウェイ行きのバス乗り場はどこですか？']]],
   [['ถ้าพลาดรถ หรือกระเช้าปิด','If you miss a bus or it closes','乗り遅れ・運休の場合'],[
    ['ขาไป พลาด 07:00: เที่ยว 07:40 ถึงกระเช้าราว 09:16','Missed 07:00: the 07:40 bus arrives about 09:16.','7:00を逃したら7:40発(9:16頃着)。'],
    ['ขากลับ: 11:55 หรือ 12:55 เที่ยว 13:46 ถึง 15:31 ไม่ทันรถไฟ','Back: 11:55 or 12:55. The 13:46 arrives 15:31, too late for the train.','帰りは11:55か12:55。13:46発は特急に間に合わない。'],
@@ -1243,7 +1256,14 @@ var SH={
    ['รถบัสทางด่วน: ไป-กลับ ¥14,000/คน จาก Namba 08:30 ถึง 14:02 (5.5 ชม.)','Highway bus: ¥14,000 return, Namba 08:30 → 14:02 (5.5 h).','高速バス:往復¥14,000、難波8:30→14:02(5.5時間)。','https://www.nouhibus.co.jp/media/2026/03/timetable-en.pdf'],
    ['รถบัสขากลับออก 13:40 แต่บัสจากกระเช้ามาถึง 13:31 เสี่ยงตกรถ','The return highway bus leaves 13:40; the ropeway bus arrives 13:31. Easy to miss.','帰りの高速バス13:40発に対し、ロープウェイからは13:31着で危険。'],
    ['บัสประหยัดกว่า 4 คนรวมราว ฿2,400–4,000 ถ้าจะใช้ แนะนำไปบัส กลับรถไฟ','The bus saves about ฿2,400–4,000 for four. If so, go by bus and return by train.','バスは4人で約฿2,400〜4,000お得。使うなら行きバス・帰り特急。']]],
-  [['ค่าใช้จ่ายต่อคน (ประมาณ)','Cost per person (estimate)','1人あたりの目安'],[['รถไฟไป-กลับ ~¥17,000–19,000','Train round trip ~¥17,000–19,000','特急往復 約¥17,000〜19,000'],['บัส + กระเช้า ¥7,700','Bus + ropeway ¥7,700','バス+ロープウェイ ¥7,700'],['ที่พัก (Wat Hotel) ~฿972 อาหารเย็น+เช้าจ่ายเอง ~¥3,300','Stay (Wat Hotel) ~฿972; dinner and breakfast ~¥3,300 extra','宿(Wat Hotel)約฿972、夕朝食は別途約¥3,300']]],
+  [['ค่าใช้จ่ายทุกรายการ ต่อคน (2 วัน)','Every cost per person (2 days)','1人の全費用(2日間)'],[
+   ['รถไฟ Hida ไป-กลับ ~¥18,000 ≈ ฿3,600','Hida train return ~¥18,000 ≈ ฿3,600','特急往復 約¥18,000 ≈ ฿3,600'],
+   ['ตั๋วบัส + กระเช้า ¥7,700 ≈ ฿1,540','Bus + ropeway ticket ¥7,700 ≈ ฿1,540','バス+ロープウェイ券 ¥7,700 ≈ ฿1,540'],
+   ['ที่พัก Wat Hotel ฿972','Wat Hotel ฿972','Wat Hotel ฿972'],
+   ['Metro ในโอซาก้า ไป-กลับ ¥480 ≈ ฿96','Osaka Metro, both ways ¥480 ≈ ฿96','大阪の地下鉄往復 ¥480 ≈ ฿96'],
+   ['อาหาร 2 วัน (ข้าวกล่อง ของกินเล่น เนื้อฮิดะ มื้อเช้า เครื่องดื่ม เที่ยง เย็น) ~¥9,000 ≈ ฿1,800','Food for 2 days ~¥9,000 ≈ ฿1,800','2日分の食事 約¥9,000 ≈ ฿1,800'],
+   ['รวม ~฿8,000 ต่อคน · 4 คน ~฿32,000','Total ~฿8,000 each · ~฿32,000 for four','合計 約฿8,000・4名で約฿32,000'],
+   ['ไม่รวมของฝาก ตั๋วขึ้นเร็ว และตั๋วสัมภาระ · เรต 100 เยน ≈ ฿20','Excludes souvenirs, priority and baggage tickets · ¥100 ≈ ฿20','お土産・優先券・手荷物券は別・¥100≈฿20']]],
   [['ต้องรู้ก่อนไป','Before you go','注意点'],[['หนาวราว −3 ถึง −7°C ใส่รองเท้ากันลื่น เสื้อกันลม หมวก ถุงมือ','About −3 to −7°C: non-slip shoes, windproof jacket, hat, gloves.','−3〜−7℃。滑りにくい靴、防風上着、帽子、手袋。'],['ค่าห้อง APA คืน 3 มี.ค. จะเสียเปล่าถ้ายกเลิกไม่ได้','The APA night of 3 Mar is wasted if non-refundable.','返金不可ならAPAの3/3泊分は無駄になります。'],['ใช้แทน USJ/โคยะซัง และ Katsuoji/ปราสาท ใครไม่ไปใช้แผนเดิมได้','Replaces USJ/Koyasan and Katsuoji/castle. Anyone staying behind can follow the original plan.','USJ・高野山と勝尾寺・大阪城の代わりです。残る人は元の予定で。'],['เวลารถเป็นตารางปัจจุบัน ยังไม่ยืนยันสำหรับ มี.ค. 2027','Times are from current timetables, not yet confirmed for March 2027.','時刻は現行ダイヤ。2027年3月分は未確定。']]],
   [['ถ้าอยากเช่ารถ','If you want to rent a car','レンタカーの場合'],[['ไม่แนะนำ ถนนหิมะและน้ำแข็ง','Not recommended: snow and ice on the roads.','雪と凍結があるためおすすめしません。'],['ถ้าเช่า ให้เช่าแถวสถานีทาคายามะ ขอ 4WD ยางหิมะ','If you do, rent near Takayama Station: 4WD with snow tyres.','借りるなら高山駅周辺で、4WD・スタッドレス。'],['ต้องใช้ใบขับขี่สากลแบบ 1 ปี (เจนีวา 1949) แบบ 3 ปีใช้ไม่ได้','Thai drivers need the 1-year 1949 Geneva permit; the 3-year one is not valid.','タイの免許は1949年ジュネーブ条約の国際免許(1年)が必要。']]]
  ],
