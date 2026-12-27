@@ -398,12 +398,11 @@ button,.fold>.section-head,details>summary,.cl-card li{touch-action:manipulation
   .route .track{top:24px;}
 }
 @media (min-width:1000px){
-  .wrap{max-width:1080px;display:grid;grid-template-columns:400px minmax(0,1fr);column-gap:40px;align-items:start;}
-  .wrap>*{grid-column:1/-1;}
-  .wrap>#overview{grid-column:1;position:sticky;top:8px;}
-  .wrap>#kyoto-leg{grid-column:2;}
+  .wrap{max-width:1080px;}
+  .split{display:grid;grid-template-columns:400px minmax(0,1fr);column-gap:40px;align-items:start;}
+  .split>#overview{position:sticky;top:8px;}
   .wrap>#osaka-leg{display:none;}
-  .wrap>section:not(#overview):not(#kyoto-leg),.wrap>footer,.wrap>.offline-status{max-width:760px;width:100%;justify-self:center;}
+  .wrap>section,.wrap>footer,.wrap>.offline-status{max-width:760px;margin-left:auto;margin-right:auto;}
   h1.title{font-size:2.25rem;}
 }
 
@@ -1321,6 +1320,8 @@ var SH={
   var hero=$('#overview'), top=el('div','hero-top','<span class="countdown"></span>');
   top.appendChild($('.lang')); hero.insertBefore(top,hero.firstChild); hero.appendChild(route);
   hero.parentNode.insertBefore(kyoto,hero.nextSibling);
+  /* hero + plan share a box so the sticky column stops where the plan ends */
+  var split=el('div','split'); hero.parentNode.insertBefore(split,hero); split.appendChild(hero); split.appendChild(kyoto);
 
   /* budget */
   var B=[[72000,19860,40400,24080,11088,1960,10000],[72000,19860,39400,8720,13008,1960,10000],[72000,39060,34160,8480,25856,1960,10000]];
